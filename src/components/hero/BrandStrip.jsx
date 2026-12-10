@@ -1,9 +1,9 @@
 import { Layers3, Shield, Shapes } from 'lucide-react';
 
 const systems = [
-  { icon: Layers3, label: 'Stone-coated steel', detail: 'Roman · New Bond · Shingle · Tudor' },
+  { icon: Layers3, label: 'Stone-coated steel', detail: 'Roman · New Bond · Shingle · Wooden · Tudor' },
   { icon: Shield, label: 'Layered UPVC sheets', detail: 'Spanish Wave · Trapezoidal' },
-  { icon: Shapes, label: 'Roof accessories', detail: 'Ridge caps · flashings · finishing pieces' },
+  { icon: Shapes, label: 'Roof accessories', detail: 'Rainwater cutters · roof fittings' },
 ];
 
 export default function BrandStrip() {

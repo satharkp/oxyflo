@@ -177,17 +177,17 @@ export default function TechnologyPage() {
                   UPVC Trapezoidal (25mm)
                 </h4>
                 <div className="font-heading text-3xl font-extrabold text-[#0995c2] my-3">
-                  60 – 70 cm
+                  2.3 / 2.5 mm
                 </div>
                 <p className="text-xs text-slate-500 font-normal leading-relaxed">
-                  Engineered purlin grid spacing for continuous spans, industrial workshops, and custom site-cut lengths.
+                  The previous client listing specifies a 25 mm wave height and these sheet thicknesses. Confirm support spacing with the team for the selected sheet and site.
                 </p>
               </div>
 
               <div className="rounded-2xl border border-slate-200 bg-[#f8fafb] p-5">
                 <span className="text-[13px] font-bold uppercase text-[#0995c2]">Stone-Coated Steel</span>
                 <h4 className="font-heading text-base font-extrabold text-[#0e323a] mt-1">
-                  Roman, Bond, Shingle, Tudor
+                  Roman, Bond, Shingle, Wooden, Tudor
                 </h4>
                 <div className="font-heading text-3xl font-extrabold text-[#0995c2] my-3">
                   37 cm

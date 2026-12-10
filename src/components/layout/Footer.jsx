@@ -6,8 +6,10 @@ const productLinks = [
   ['Roman Series', '/products/roman-series'],
   ['New Bond Series', '/products/bond-series'],
   ['Shingle Series', '/products/shingle-series'],
+  ['Wooden Type', '/products/wooden-series'],
   ['Tudor Series', '/products/tudor-series'],
   ['UPVC profiles', '/products/upvc-spanish-wave'],
+  ['Rainwater Cutter', '/products/rainwater-cutter'],
 ];
 
 const pageLinks = [

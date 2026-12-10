@@ -96,3 +96,15 @@ img { display: block; }
 @media (prefers-reduced-motion: reduce) {
   .roof-layer, .roof-layer-position { animation: none; transition: none; }
 }
+
+.hero-carousel {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+  scroll-behavior: smooth;
+}
+
+.hero-carousel::-webkit-scrollbar { display: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-carousel { scroll-behavior: auto; }
+}

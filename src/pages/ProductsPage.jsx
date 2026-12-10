@@ -42,13 +42,13 @@ export default function ProductsPage() {
           >
             <div>
               <div className="inline-flex items-center gap-2 rounded-full px-3.5 py-1 text-xs font-bold uppercase tracking-wider text-cyan-300 bg-cyan-950/60 border border-cyan-400/30 mb-3">
-                <ShieldCheck size={14} /> Official 10-Year Warranty
+                <ShieldCheck size={14} /> Warranty varies by product
               </div>
               <h3 className="font-heading text-2xl sm:text-3xl font-extrabold text-white">
                 Looking for Custom Project Cuts or Purlin Guidelines?
               </h3>
               <p className="mt-2 text-sm text-slate-300 max-w-xl font-normal leading-relaxed">
-                Hadhi Aqua Lines provides custom length cuts on UPVC Trapezoidal sheets to eliminate on-site joint overlaps, along with CAD specification details.
+                Warranty terms differ across profiles. Contact Hadhi Aqua Lines to confirm the applicable cover, product availability, and installation guidelines for your selection.
               </p>
             </div>
             <div className="flex flex-wrap gap-3 shrink-0">

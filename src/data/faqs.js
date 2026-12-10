@@ -9,18 +9,22 @@ export const faqs = [
   },
   {
     q: 'What is the recommended purlin spacing for OxyFlo UPVC sheets?',
-    a: 'According to official OxyFlo specifications: for the UPVC Spanish Wave Profile (28mm wave height), the purlin spacing is strictly 66 cm. For the UPVC Trapezoidal Profile (25mm wave height), purlin spacing is 60 cm to 70 cm. Adhering to these manufacturer purlin distances ensures structural rigidity and validates the 10-Year Factory Warranty.'
+    a: 'The previous OxyBuild product listing specifies 66 cm for the UPVC Spanish Wave sheet. It lists a 25 mm wave height and 2.3 / 2.5 mm thickness for Trapezoidal sheets, but does not give a support spacing there. Confirm the required spacing for the selected product and site with the team.'
   },
   {
     q: 'What styles and colors are available in the Stone-Coated series?',
-    a: 'OxyFlo manufactures four distinctive styles under Auxylite and AuxyShield sub-brands: Roman Series (Blend Red, Roman Red, Blend Blue, Copper Crust), New Bond Series (Bond Grey, Bond Red, Bond Green, Bond Black, Matrix Brown), New Shingle Series (Alpine Green, Ruby Red, Peacock Blue, Castle Brown, Royal Red Black, Charcoal Black, Charcoal Blend), and Tudor Series (Blue Rock).'
+    a: 'The previous OxyBuild website lists Roman, New Bond, Shingle, and Wooden types. The supplied OxyFlo brochure also includes the Tudor profile and additional color options. Ask the team to confirm current profile and finish availability.'
   },
   {
-    q: 'What are the 5 core pillars and warranty terms of OxyFlo?',
-    a: 'OxyFlo products are built upon 5 core pillars: 100% Quality Assurance, Four-Layer Composite Structure, Advanced Heat Protection, 100% Rust Proof Performance, and Sound Proof Raindrop Dampening. All products carry an official 10-Year Comprehensive Performance Warranty issued by Hadhi Aqua Lines, valid when manufacturer installation guidelines are followed.'
+    q: 'What warranty applies to OxyFlo products?',
+    a: 'Warranty terms vary by product. The previous OxyBuild website lists a 10-year warranty for UPVC Wave sheets, a 50-year limited warranty for Trapezoidal sheets, and a 10-year warranty for the Rainwater Cutter. Contact the team to confirm current coverage and installation conditions.'
   },
   {
     q: 'Are full ridge and edge accessories available to match the roof profiles?',
     a: 'Yes. OxyFlo provides a complete 12-Piece Waterproof Ridge & Flashing System including Top Ridge Tiles (1050×420mm), Top Ridge Covers (355×265mm), Hip Ridges (1050×260mm), End of Ridges, 3-Way & 4-Way Ridges, Sealing Eaves Tiles, Side Covers, Wall Flashing Boards, Inside & Waterproof Corner Deflectors, and ASA Roof Tiles for 100% water-tight installation.'
+  },
+  {
+    q: 'What other accessories and products are available?',
+    a: 'The listed range includes Rainwater Cutters in Baarish and Imported types, along with a kink-resistant garden hose pipe. Contact the team to confirm current availability.'
   }
 ];

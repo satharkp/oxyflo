@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useRef, useState } from 'react';
 import { useRouter, Link } from '../router/Router';
 import { products } from '../data/products';
 import { companyContact } from '../data/constants';
@@ -13,7 +13,9 @@ import {
   FileText,
   Ruler,
   Layers,
-  Sparkles
+  Sparkles,
+  ChevronLeft,
+  ChevronRight
 } from 'lucide-react';
 
 export default function ProductDetailPage() {
@@ -21,6 +23,8 @@ export default function ProductDetailPage() {
   const productId = params.id;
 
   const product = products.find((p) => p.id === productId);
+  const [activeGalleryIndex, setActiveGalleryIndex] = useState(0);
+  const touchStartX = useRef(null);
   const [selectedColor, setSelectedColor] = useState(
     product?.colors && product.colors.length > 0 ? product.colors[0] : null
   );
@@ -37,6 +41,11 @@ export default function ProductDetailPage() {
       </div>
     );
   }
+
+  const warrantyInfo = product.specs.find(([label]) => label.toLowerCase().includes('warranty'))?.[1];
+  const gallery = product.gallery?.length ? product.gallery : null;
+  const activeImage = gallery?.[activeGalleryIndex] || selectedColor?.image || product.image;
+  const moveGallery = (direction) => setActiveGalleryIndex((index) => (index + direction + gallery.length) % gallery.length);
 
   // Other products for related section
   const relatedProducts = products.filter((p) => p.id !== product.id).slice(0, 3);
@@ -67,12 +76,39 @@ export default function ProductDetailPage() {
           {/* Left Column: Visuals & Color Swatches */}
           <div className="space-y-5 lg:col-span-6">
             <div className="relative overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm">
-              <div className="aspect-[4/3] w-full overflow-hidden bg-slate-100 sm:max-h-[560px]">
+              <div
+                className="relative aspect-[4/3] w-full overflow-hidden bg-slate-100 sm:max-h-[560px]"
+                style={{ backgroundColor: product.imageBackground || '#f1f5f9' }}
+                onTouchStart={gallery ? (event) => { touchStartX.current = event.touches[0]?.clientX ?? null; } : undefined}
+                onTouchEnd={gallery ? (event) => {
+                  const endX = event.changedTouches[0]?.clientX;
+                  if (touchStartX.current !== null && endX !== undefined) {
+                    const delta = endX - touchStartX.current;
+                    if (Math.abs(delta) > 48) moveGallery(delta < 0 ? 1 : -1);
+                  }
+                  touchStartX.current = null;
+                } : undefined}
+              >
                 <img
-                  src={product.image}
-                  alt={product.name}
-                  className="h-full w-full object-cover transition-transform duration-500 hover:scale-102"
+                  src={activeImage}
+                  alt={selectedColor ? `${selectedColor.name} ${product.name}` : product.name}
+                  className={`h-full w-full ${product.imageFit === 'contain' ? 'object-contain p-4' : 'object-cover transition-transform duration-500 hover:scale-102'}`}
                 />
+                {gallery?.length > 1 && (
+                  <>
+                    <button type="button" onClick={() => moveGallery(-1)} aria-label="Show previous product image" className="absolute left-3 top-1/2 flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full border border-white/70 bg-white/90 text-[#0e323a] shadow-sm transition hover:bg-white">
+                      <ChevronLeft size={20} />
+                    </button>
+                    <button type="button" onClick={() => moveGallery(1)} aria-label="Show next product image" className="absolute right-3 top-1/2 flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full border border-white/70 bg-white/90 text-[#0e323a] shadow-sm transition hover:bg-white">
+                      <ChevronRight size={20} />
+                    </button>
+                    <div className="absolute bottom-3 left-1/2 flex -translate-x-1/2 items-center gap-2 rounded-full bg-white/90 px-3 py-2 shadow-sm" aria-label="Choose product image">
+                      {gallery.map((_, index) => (
+                        <button key={index} type="button" onClick={() => setActiveGalleryIndex(index)} aria-label={`Show product image ${index + 1}`} aria-current={activeGalleryIndex === index ? 'true' : undefined} className={`h-2.5 rounded-full transition-all ${activeGalleryIndex === index ? 'w-6 bg-[#0785ad]' : 'w-2.5 bg-slate-300 hover:bg-slate-400'}`} />
+                      ))}
+                    </div>
+                  </>
+                )}
               </div>
               <div className="absolute left-3 top-3 flex max-w-[calc(100%-1.5rem)] flex-wrap gap-2 sm:left-4 sm:top-4">
                 <span
@@ -144,10 +180,10 @@ export default function ProductDetailPage() {
               </div>
               <div>
                 <h4 className="font-heading text-sm font-extrabold text-cyan-300">
-                  10-Year Factory Performance Warranty
+                  {warrantyInfo ? 'Product Warranty' : 'Warranty Information'}
                 </h4>
                 <p className="text-xs text-slate-300 mt-1 leading-relaxed">
-                  Certified by Hadhi Aqua Lines. Covers resistance to peeling, blistering, abnormal discoloration, and structural degradation when installed to official purlin guidelines.
+                  {warrantyInfo || 'Warranty terms vary by product. Contact Hadhi Aqua Lines to confirm the applicable cover and installation conditions.'}
                 </p>
               </div>
             </div>

@@ -63,11 +63,11 @@ export default function ContactSection() {
               </div>
               <div className="flex items-start gap-3">
                 <CheckCircle2 size={18} className="text-cyan-400 shrink-0 mt-0.5" />
-                <span><strong className="font-semibold text-[#0e323a]">Stone-coated steel:</strong> choose from Roman, New Bond, Shingle, and Tudor profiles.</span>
+                <span><strong className="font-semibold text-[#0e323a]">Stone-coated steel:</strong> choose from Roman, New Bond, Shingle, Wooden, and Tudor profiles.</span>
               </div>
               <div className="flex items-start gap-3">
                 <CheckCircle2 size={18} className="text-cyan-400 shrink-0 mt-0.5" />
-                <span><strong className="font-semibold text-[#0e323a]">Roof accessories:</strong> ridge caps and flashings to complete the roof.</span>
+                <span><strong className="font-semibold text-[#0e323a]">Roof products:</strong> ridge and flashing pieces, and rainwater cutters.</span>
               </div>
             </div>
 
@@ -220,9 +220,12 @@ export default function ContactSection() {
                       <option>Stone-Coated: New Bond Series</option>
                       <option>Stone-Coated: New Shingle Series</option>
                       <option>Stone-Coated: Tudor Series</option>
+                      <option>Stone-Coated: Wooden Type</option>
                       <option>UPVC Spanish Wave Profile (28mm)</option>
                       <option>UPVC Trapezoidal Heavy-Duty Sheet (25mm)</option>
                       <option>12-Piece Waterproof Accessories</option>
+                      <option>Rainwater Cutter</option>
+                      <option>Kink-Resistant Garden Hose Pipe</option>
                     </select>
                   </div>
                 </div>
