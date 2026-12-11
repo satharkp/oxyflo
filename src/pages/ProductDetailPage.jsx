@@ -21,7 +21,7 @@ import {
 export default function ProductDetailPage() {
   const { params } = useRouter();
   const productId = params.id;
-  const { products } = useManagedContent();
+  const { products, isLoading } = useManagedContent();
 
   const product = products.find((p) => p.id === productId);
   const [activeGalleryIndex, setActiveGalleryIndex] = useState(0);
@@ -32,6 +32,10 @@ export default function ProductDetailPage() {
   useEffect(() => {
     setSelectedColor(product?.colors?.[0] || null);
   }, [product]);
+
+  if (!product && isLoading) {
+    return <div className="min-h-[60vh] bg-[#f8fafb]" aria-live="polite">Loading product…</div>;
+  }
 
   if (!product) {
     return (
