@@ -18,7 +18,12 @@ const product = defineType({
     defineField({ name: 'imageFit', title: 'Image fit', type: 'string', options: { list: [{ title: 'Fit entire product', value: 'contain' }, { title: 'Fill image area', value: 'cover' }] } }),
     defineField({ name: 'imageBackground', title: 'Image background color', type: 'string' }),
     defineField({ name: 'specs', title: 'Specifications', type: 'array', of: [{ type: 'object', fields: [defineField({ name: 'label', title: 'Label', type: 'string' }), defineField({ name: 'value', title: 'Value', type: 'string' })] }] }),
-    defineField({ name: 'colors', title: 'Available colors', type: 'array', of: [{ type: 'object', fields: [defineField({ name: 'name', title: 'Color name', type: 'string' }), defineField({ name: 'hex', title: 'Swatch color (hex)', type: 'string' }), defineField({ name: 'image', title: 'Color product photo', type: 'image', options: { hotspot: true } })] }] }),
+    defineField({ name: 'colors', title: 'Available colors', type: 'array', of: [{ type: 'object', fields: [
+      defineField({ name: 'name', title: 'Color name', type: 'string' }),
+      defineField({ name: 'hex', title: 'Swatch color (hex)', type: 'string' }),
+      defineField({ name: 'coating', title: 'PVDF coating', type: 'string', description: 'Set the PVDF coating status for this color.', options: { list: [{ title: 'PVDF coated', value: 'PVDF coated' }, { title: 'No PVDF coating', value: 'No PVDF coating' }] } }),
+      defineField({ name: 'image', title: 'Color product photo', type: 'image', options: { hotspot: true } })
+    ] }] }),
     defineField({ name: 'idealFor', title: 'Ideal for', type: 'string' }),
     defineField({ name: 'order', title: 'Display order', type: 'number', initialValue: 100 })
   ],
