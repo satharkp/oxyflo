@@ -51,6 +51,7 @@ export default function ProductModal({ product, onClose }) {
                     style={{ backgroundColor: c.hex }}
                   />
                   <span className="text-xs font-bold text-slate-800">{c.name}</span>
+                  {c.coating && <span className="text-[11px] font-medium text-[#0785ad]">{c.coating}</span>}
                 </div>
               ))}
             </div>
