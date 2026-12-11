@@ -138,6 +138,7 @@ export default function ProductDetailPage() {
                     </h4>
                     <p className="text-xs text-slate-500 mt-0.5">
                       Selected Tone: <strong className="text-[#0e323a] font-bold">{selectedColor?.name || product.colors[0]?.name}</strong>
+                      {selectedColor?.coating && <span className="ml-2">· {selectedColor.coating}</span>}
                     </p>
                   </div>
                 </div>
@@ -163,6 +164,7 @@ export default function ProductDetailPage() {
                         <div className="min-w-0">
                           <div className="text-xs font-bold text-slate-800 truncate">{c.name}</div>
                           <div className="text-[13px] font-mono text-slate-400">{c.hex}</div>
+                          {c.coating && <div className="mt-0.5 text-[11px] font-semibold text-[#0785ad]">{c.coating}</div>}
                         </div>
                       </button>
                     );
