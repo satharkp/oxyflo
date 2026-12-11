@@ -16,7 +16,7 @@ const query = `{
     "id": slug.current, isVisible, name, category, tag, subtitle, badge, overview,
     "image": image.asset->url, "gallery": gallery[].asset->url, imageFit, imageBackground,
     "specs": specs[]{label, value},
-    "colors": colors[]{name, hex, "image": image.asset->url},
+    "colors": colors[]{name, hex, coating, "image": image.asset->url},
     idealFor
   },
   "projects": *[_type == "project" && defined(slug.current)] | order(order asc) {
