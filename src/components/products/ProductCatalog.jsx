@@ -1,5 +1,6 @@
 import { useState, useMemo } from 'react';
 import { productCategories } from '../../data/products';
+import { Link } from '../../router/Router';
 import { useManagedContent } from '../../studio/content.jsx';
 import ProductCard from './ProductCard';
 
@@ -56,11 +57,10 @@ export default function ProductCatalog() {
 
         {/* Product Cards Grid */}
         <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-          {visibleProducts.map((item) => (
-            <ProductCard
-              key={item.id}
-              item={item}
-            />
+          {visibleProducts.map((item, index) => (
+            <div key={item.id} className={index >= 3 ? 'hidden sm:block' : ''}>
+              <ProductCard item={item} />
+            </div>
           ))}
         </div>
 
@@ -71,7 +71,8 @@ export default function ProductCatalog() {
             className="inline-flex items-center gap-2 rounded-xl px-7 py-3.5 text-xs font-bold uppercase tracking-wider text-white shadow-md hover:brightness-110 transition"
             style={{ backgroundColor: '#0e323a' }}
           >
-            <span>Explore Complete Architectural Catalog</span>
+            <span className="sm:hidden">See all products</span>
+            <span className="hidden sm:inline">Explore Complete Architectural Catalog</span>
             <span>→</span>
           </a>
         </div>
