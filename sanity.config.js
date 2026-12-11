@@ -5,8 +5,10 @@ import { schemaTypes } from './src/studio/schemaTypes.js';
 export default defineConfig({
   name: 'oxyflo',
   title: 'OxyFlo Website',
-  projectId: import.meta.env.VITE_SANITY_PROJECT_ID,
-  dataset: import.meta.env.VITE_SANITY_DATASET || 'production',
+  // Sanity CLI loads this file directly in Node, where import.meta.env is absent.
+  // The fallback keeps CLI schema publishing pointed at the current personal project.
+  projectId: import.meta.env?.VITE_SANITY_PROJECT_ID || 'hsq2bjw9',
+  dataset: import.meta.env?.VITE_SANITY_DATASET || 'production',
   basePath: '/studio',
   plugins: [structureTool()],
   schema: { types: schemaTypes }
