@@ -70,6 +70,9 @@ export function ManagedContentProvider({ children }) {
         }
         return merged;
       };
+      const visibleProjectIds = new Set(
+        [...projectEdits].filter(([, item]) => item.isVisible !== false).map(([id]) => id)
+      );
       setManaged({
         products: mergeVisible(localProducts, productEdits, (item) => item.id),
         projects: mergeVisible(localProjects, projectEdits, (item) => item.id),
