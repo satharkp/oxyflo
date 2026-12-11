@@ -44,7 +44,8 @@ const query = `{
 }`;
 
 export function ManagedContentProvider({ children }) {
-  const [managed, setManaged] = useState(client ? emptyContent : localContent);\n  const [isLoading, setIsLoading] = useState(Boolean(client));
+  const [managed, setManaged] = useState(client ? emptyContent : localContent);
+  const [isLoading, setIsLoading] = useState(Boolean(client));
 
   useEffect(() => {
     if (!client) return undefined;
@@ -81,7 +82,10 @@ export function ManagedContentProvider({ children }) {
         testimonials: (result.testimonials || []).filter((item) => item.isVisible !== false)
       });
     }).catch(() => {
-      if (active) {\n        setManaged(emptyContent);\n        setIsLoading(false);\n      }
+      if (active) {
+        setManaged(emptyContent);
+        setIsLoading(false);
+      }
     });
     return () => { active = false; };
   }, []);
