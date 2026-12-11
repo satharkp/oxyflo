@@ -12,7 +12,7 @@ export default function ProductsPage() {
 
   const visibleProducts = useMemo(() => {
     return products.filter((p) => activeFilter === 'all' || p.category === activeFilter);
-  }, [activeFilter]);
+  }, [products, activeFilter]);
 
   return (
     <div className="bg-[#f8fafb] min-h-screen">
