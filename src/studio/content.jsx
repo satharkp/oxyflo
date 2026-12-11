@@ -4,6 +4,20 @@ import { products as localProducts } from '../data/products';
 import { projects as localProjects, projectGallery as localProjectGallery } from '../data/projects';
 import { faqs as localFaqs } from '../data/faqs';
 
+const localContent = {
+  products: localProducts,
+  projects: localProjects,
+  projectGallery: localProjectGallery,
+  faqs: localFaqs,
+  testimonials: []
+};
+const emptyContent = {
+  products: [],
+  projects: [],
+  projectGallery: [],
+  faqs: [],
+  testimonials: []
+};
 const ContentContext = createContext(null);
 const projectId = import.meta.env.VITE_SANITY_PROJECT_ID;
 const dataset = import.meta.env.VITE_SANITY_DATASET || 'production';
@@ -30,7 +44,7 @@ const query = `{
 }`;
 
 export function ManagedContentProvider({ children }) {
-  const [managed, setManaged] = useState(null);
+  const [managed, setManaged] = useState(client ? emptyContent : localContent);\n  const [isLoading, setIsLoading] = useState(Boolean(client));
 
   useEffect(() => {
     if (!client) return undefined;
@@ -59,25 +73,19 @@ export function ManagedContentProvider({ children }) {
       setManaged({
         products: mergeVisible(localProducts, productEdits, (item) => item.id),
         projects: mergeVisible(localProjects, projectEdits, (item) => item.id),
-        projectGallery: mergeVisible(localProjectGallery, projectEdits, (item) => item.id),
+        projectGallery: mergeVisible(localProjectGallery.filter((item) => visibleProjectIds.has(item.id)), projectEdits, (item) => item.id),
         faqs: mergeVisible(localFaqs, faqEdits, (item) => item.q),
         testimonials: (result.testimonials || []).filter((item) => item.isVisible !== false)
       });
     }).catch(() => {
-      if (active) setManaged({ products: localProducts, projects: localProjects, projectGallery: localProjectGallery, faqs: localFaqs, testimonials: [] });
+      if (active) {\n        setManaged(emptyContent);\n        setIsLoading(false);\n      }
     });
     return () => { active = false; };
   }, []);
 
-  return <ContentContext.Provider value={managed}>{children}</ContentContext.Provider>;
+  return <ContentContext.Provider value={{ ...managed, isLoading }}>{children}</ContentContext.Provider>;
 }
 
 export function useManagedContent() {
-  return useContext(ContentContext) || {
-    products: localProducts,
-    projects: localProjects,
-    projectGallery: localProjectGallery,
-    faqs: localFaqs,
-    testimonials: []
-  };
+  return useContext(ContentContext) || { ...localContent, isLoading: false };
 }
