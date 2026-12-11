@@ -22,7 +22,7 @@ const ContentContext = createContext(null);
 const projectId = import.meta.env.VITE_SANITY_PROJECT_ID;
 const dataset = import.meta.env.VITE_SANITY_DATASET || 'production';
 const client = projectId
-  ? createClient({ projectId, dataset, apiVersion: '2026-12-11', useCdn: true, perspective: 'published' })
+  ? createClient({ projectId, dataset, apiVersion: '2026-12-11', useCdn: false, perspective: 'published' })
   : null;
 
 const query = `{
@@ -50,44 +50,63 @@ export function ManagedContentProvider({ children }) {
   useEffect(() => {
     if (!client) return undefined;
     let active = true;
-    client.fetch(query).then((result) => {
-      if (!active) return;
-      const productEdits = new Map((result.products || []).map((item) => [item.id, {
-        ...Object.fromEntries(Object.entries(item).filter(([, value]) => value !== undefined)),
-        ...(item.specs ? { specs: item.specs.map(({ label, value }) => [label, value]) } : {}),
-        ...(item.colors ? { colors: item.colors.map((color) => ({ ...color, image: color.image || undefined })) } : {})
-      }]));
-      const projectEdits = new Map((result.projects || []).map((item) => [item.id, {
-        ...item,
-        title: item.location ? `${item.title} • ${item.location}` : item.title
-      }]));
-      const faqEdits = new Map((result.faqs || []).map((item) => [item.q, item]));
-      const mergeVisible = (localItems, edits, getId) => {
-        const merged = localItems.filter((item) => edits.get(getId(item))?.isVisible !== false)
-          .map((item) => ({ ...item, ...edits.get(getId(item)) }));
-        const localIds = new Set(localItems.map(getId));
-        for (const [id, item] of edits) {
-          if (!localIds.has(id) && item.isVisible !== false) merged.push(item);
-        }
-        return merged;
-      };
-      const visibleProjectIds = new Set(
-        [...projectEdits].filter(([, item]) => item.isVisible !== false).map(([id]) => id)
-      );
-      setManaged({
-        products: mergeVisible(localProducts, productEdits, (item) => item.id),
-        projects: mergeVisible(localProjects, projectEdits, (item) => item.id),
-        projectGallery: mergeVisible(localProjectGallery.filter((item) => visibleProjectIds.has(item.id)), projectEdits, (item) => item.id),
-        faqs: mergeVisible(localFaqs, faqEdits, (item) => item.q),
-        testimonials: (result.testimonials || []).filter((item) => item.isVisible !== false)
-      });
-    }).catch(() => {
-      if (active) {
-        setManaged(emptyContent);
-        setIsLoading(false);
+    let requestPending = false;
+
+    const refreshContent = async () => {
+      if (requestPending) return;
+      requestPending = true;
+      try {
+        const result = await client.fetch(query);
+        if (!active) return;
+        const productEdits = new Map((result.products || []).map((item) => [item.id, {
+          ...Object.fromEntries(Object.entries(item).filter(([, value]) => value !== undefined)),
+          ...(item.specs ? { specs: item.specs.map(({ label, value }) => [label, value]) } : {}),
+          ...(item.colors ? { colors: item.colors.map((color) => ({ ...color, image: color.image || undefined })) } : {})
+        }]));
+        const projectEdits = new Map((result.projects || []).map((item) => [item.id, {
+          ...item,
+          title: item.location ? `${item.title} • ${item.location}` : item.title
+        }]));
+        const faqEdits = new Map((result.faqs || []).map((item) => [item.q, item]));
+        const mergeVisible = (localItems, edits, getId) => {
+          const merged = localItems.filter((item) => edits.get(getId(item))?.isVisible !== false)
+            .map((item) => ({ ...item, ...edits.get(getId(item)) }));
+          const localIds = new Set(localItems.map(getId));
+          for (const [id, item] of edits) {
+            if (!localIds.has(id) && item.isVisible !== false) merged.push(item);
+          }
+          return merged;
+        };
+        const visibleProjectIds = new Set(
+          [...projectEdits].filter(([, item]) => item.isVisible !== false).map(([id]) => id)
+        );
+        setManaged({
+          products: mergeVisible(localProducts, productEdits, (item) => item.id),
+          projects: mergeVisible(localProjects, projectEdits, (item) => item.id),
+          projectGallery: mergeVisible(localProjectGallery.filter((item) => visibleProjectIds.has(item.id)), projectEdits, (item) => item.id),
+          faqs: mergeVisible(localFaqs, faqEdits, (item) => item.q),
+          testimonials: (result.testimonials || []).filter((item) => item.isVisible !== false)
+        });
+      } catch {
+        if (active) setManaged(emptyContent);
+      } finally {
+        requestPending = false;
+        if (active) setIsLoading(false);
       }
-    });
-    return () => { active = false; };
+    };
+
+    const refreshWhenVisible = () => {
+      if (document.visibilityState === 'visible') refreshContent();
+    };
+
+    refreshContent();
+    window.addEventListener('focus', refreshContent);
+    document.addEventListener('visibilitychange', refreshWhenVisible);
+    return () => {
+      active = false;
+      window.removeEventListener('focus', refreshContent);
+      document.removeEventListener('visibilitychange', refreshWhenVisible);
+    };
   }, []);
 
   return <ContentContext.Provider value={{ ...managed, isLoading }}>{children}</ContentContext.Provider>;
