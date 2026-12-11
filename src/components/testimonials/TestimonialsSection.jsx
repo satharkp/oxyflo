@@ -1,4 +1,4 @@
-import { ArrowRight, MessageSquareQuote, ShieldCheck } from 'lucide-react';
+import { ArrowRight, MessageSquareQuote, Play, ShieldCheck } from 'lucide-react';
 import { Link } from '../../router/Router';
 import { useManagedContent } from '../../studio/content.jsx';
 
@@ -27,12 +27,28 @@ export default function TestimonialsSection() {
         {testimonials.length ? (
           <div className="grid gap-4 sm:grid-cols-2 lg:col-span-7">
             {testimonials.slice(0, 2).map((item) => (
-              <article key={item.customerName} className="rounded-3xl border border-slate-200 bg-[#f8fafb] p-6 sm:p-7">
-                <MessageSquareQuote size={25} className="mb-4 text-[#0785ad]" aria-hidden="true" />
-                <p className="text-base leading-7 text-slate-700">“{item.quote}”</p>
-                <div className="mt-6 border-t border-slate-200 pt-4">
-                  <p className="font-heading font-bold text-[#0e323a]">{item.customerName}</p>
-                  {item.role && <p className="mt-1 text-sm text-slate-500">{item.role}</p>}
+              <article key={item.customerName} className="overflow-hidden rounded-3xl border border-slate-200 bg-[#f8fafb]">
+                {item.videoUrl ? (
+                  <a href={item.videoUrl} target="_blank" rel="noopener noreferrer" aria-label={'Play testimonial video from ' + item.customerName} className="group relative block aspect-video overflow-hidden bg-[#0e323a]">
+                    {item.videoThumbnail || item.image ? (
+                      <img src={item.videoThumbnail || item.image} alt={item.customerName + ' testimonial video thumbnail'} loading="lazy" className="h-full w-full object-cover transition duration-300 group-hover:scale-[1.03]" />
+                    ) : (
+                      <div className="flex h-full items-center justify-center bg-gradient-to-br from-[#0e323a] to-[#0785ad] text-sm font-semibold text-white">Watch customer video</div>
+                    )}
+                    <span className="absolute inset-0 flex items-center justify-center bg-[#06171b]/15 transition group-hover:bg-[#06171b]/30">
+                      <span className="flex h-14 w-14 items-center justify-center rounded-full bg-white text-[#0785ad] shadow-lg transition group-hover:scale-110"><Play size={22} fill="currentColor" aria-hidden="true" /></span>
+                    </span>
+                  </a>
+                ) : item.videoThumbnail || item.image ? (
+                  <img src={item.videoThumbnail || item.image} alt={item.customerName + ' testimonial'} loading="lazy" className="aspect-video w-full object-cover" />
+                ) : null}
+                <div className="p-6 sm:p-7">
+                  <MessageSquareQuote size={25} className="mb-4 text-[#0785ad]" aria-hidden="true" />
+                  <p className="text-base leading-7 text-slate-700">“{item.quote}”</p>
+                  <div className="mt-6 border-t border-slate-200 pt-4">
+                    <p className="font-heading font-bold text-[#0e323a]">{item.customerName}</p>
+                    {item.role && <p className="mt-1 text-sm text-slate-500">{item.role}</p>}
+                  </div>
                 </div>
               </article>
             ))}
