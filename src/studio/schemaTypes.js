@@ -68,10 +68,12 @@ const testimonial = defineType({
   type: 'document',
   fields: [
     defineField({ name: 'quote', title: 'Customer quote', type: 'text', rows: 4, validation: (rule) => rule.required() }),
-    defineField({ name: 'isVisible', title: 'Show on website', type: 'boolean', initialValue: true }),
-    defineField({ name: 'customerName', title: 'Customer name', type: 'string', validation: (rule) => rule.required() }),
-    defineField({ name: 'role', title: 'Role or location', type: 'string' }),
-    defineField({ name: 'photo', title: 'Customer or project photo (optional)', type: 'image', options: { hotspot: true } }),
+    defineField({ name: 'isVisible', title: 'Show on website', type: 'boolean', description: 'Turn this off to hide the testimonial. Click Publish after editing to apply changes.', initialValue: true }),
+    defineField({ name: 'customerName', title: 'Customer name', type: 'string', description: 'Use the client’s name as they want it shown publicly.', validation: (rule) => rule.required() }),
+    defineField({ name: 'role', title: 'Role or location', type: 'string', description: 'Optional client detail, such as Homeowner • Kochi.' }),
+    defineField({ name: 'photo', title: 'Customer or project photo (optional)', type: 'image', description: 'Optional portrait or project photo. The video thumbnail is a separate field.', options: { hotspot: true } }),
+    defineField({ name: 'videoUrl', title: 'YouTube video link (optional)', type: 'url', description: 'Paste the full YouTube video link. Clicking the thumbnail on the website opens this video.', validation: (rule) => rule.custom((value) => !value || /^(https?:\/\/)?([\w-]+\.)?(youtube\.com|youtu\.be)\//i.test(value) || 'Enter a YouTube link.') }),
+    defineField({ name: 'videoThumbnail', title: 'Video thumbnail (optional)', type: 'image', description: 'Upload a landscape image to use as the clickable video preview.', options: { hotspot: true } }),
     defineField({ name: 'order', title: 'Display order', type: 'number', initialValue: 100 })
   ],
   preview: { select: { title: 'customerName', subtitle: 'role', media: 'photo' } }
