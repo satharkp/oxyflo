@@ -20,7 +20,7 @@ const SanityStudio = lazy(() => import('./studio/SanityStudio'));
 function PageContent() {
   const { path } = useRouter();
 
-  if (path === '/studio') {
+  if (path === '/studio' || path.startsWith('/studio/')) {
     if (!import.meta.env.VITE_SANITY_PROJECT_ID) return <StudioSetup />;
     return <Suspense fallback={<div className="min-h-screen bg-white p-8 text-slate-600">Opening the content editor…</div>}><SanityStudio /></Suspense>;
   }
