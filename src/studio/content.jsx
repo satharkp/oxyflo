@@ -24,7 +24,8 @@ const query = `{
   },
   "faqs": *[_type == "faq"] | order(order asc) {"q": question, "a": answer, isVisible},
   "testimonials": *[_type == "testimonial"] | order(order asc) {
-    quote, customerName, role, "image": photo.asset->url, isVisible
+    quote, customerName, role, videoUrl, "videoThumbnail": videoThumbnail.asset->url,
+    "image": photo.asset->url, isVisible
   }
 }`;
 
