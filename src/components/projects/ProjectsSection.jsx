@@ -13,13 +13,13 @@ export default function ProjectsSection() {
             <h2 className="mt-2 font-heading text-2xl font-bold leading-tight text-[#0e323a] sm:text-3xl">Roof profiles in real settings</h2>
             <p className="mt-2 text-sm leading-6 text-slate-600">A closer look at OxyFlo roof designs from the product brochure.</p>
           </div>
-          <Link href="/projects" className="inline-flex items-center gap-2 self-start text-sm font-semibold text-[#0785ad] hover:text-[#0e323a] sm:self-auto">View project gallery <ArrowRight size={15} /></Link>
+          <Link href="/projects" className="hidden items-center gap-2 self-start text-sm font-semibold text-[#0785ad] hover:text-[#0e323a] sm:inline-flex sm:self-auto">View project gallery <ArrowRight size={15} /></Link>
         </div>
 
         <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-          {projects.map((project) => (
-            <article key={project.id} className="group overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm transition hover:-translate-y-1 hover:shadow-lg">
-              <div className="relative aspect-[4/3] overflow-hidden bg-slate-100">
+          {projects.map((project, index) => (
+            <article key={project.id} className={`group overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm transition hover:-translate-y-1 hover:shadow-lg ${index >= 2 ? 'hidden sm:block' : ''}`}>
+              <div className="relative aspect-[16/10] overflow-hidden bg-slate-100 sm:aspect-[4/3]">
                 <img src={project.image} alt={project.title} loading="lazy" className="h-full w-full object-cover transition duration-500 group-hover:scale-105" />
                 <span className="absolute left-3 top-3 rounded-full bg-white/95 px-3 py-1 text-[13px] font-bold text-[#0e323a] shadow-sm">{project.badge}</span>
               </div>
@@ -31,6 +31,7 @@ export default function ProjectsSection() {
             </article>
           ))}
         </div>
+        <Link href="/projects" className="mt-6 inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-xl bg-[#0e323a] px-5 py-3 text-sm font-bold text-white transition hover:bg-[#17444d] sm:hidden">See more projects <ArrowRight size={16} /></Link>
       </div>
     </section>
   );
