@@ -1,0 +1,1 @@
+export{Wy as MasterDetailIcon,Wy as default}from"./SanityStudio-7uAJ4G_G.js";

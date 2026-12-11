@@ -1,0 +1,1 @@
+export{N_ as BrowserClient,P_ as Scope,j_ as defaultStackParser,A_ as linkedErrorsIntegration,M_ as makeFetchTransport}from"./SanityStudio-7uAJ4G_G.js";

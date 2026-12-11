@@ -1,0 +1,1 @@
+import{Ec as e,im as t}from"./SanityStudio-7uAJ4G_G.js";function n(){let{renderingContext:n,getRenderingContext:r}=e();return t(n,r)}export{n as t};

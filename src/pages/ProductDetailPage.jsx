@@ -1,6 +1,6 @@
-import { useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { useRouter, Link } from '../router/Router';
-import { products } from '../data/products';
+import { useManagedContent } from '../studio/content.jsx';
 import { companyContact } from '../data/constants';
 import {
   ArrowLeft,
@@ -21,6 +21,7 @@ import {
 export default function ProductDetailPage() {
   const { params } = useRouter();
   const productId = params.id;
+  const { products } = useManagedContent();
 
   const product = products.find((p) => p.id === productId);
   const [activeGalleryIndex, setActiveGalleryIndex] = useState(0);
@@ -28,6 +29,9 @@ export default function ProductDetailPage() {
   const [selectedColor, setSelectedColor] = useState(
     product?.colors && product.colors.length > 0 ? product.colors[0] : null
   );
+  useEffect(() => {
+    setSelectedColor(product?.colors?.[0] || null);
+  }, [product]);
 
   if (!product) {
     return (

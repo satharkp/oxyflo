@@ -1,9 +1,10 @@
 import { useState } from 'react';
 import { ChevronDown } from 'lucide-react';
-import { faqs } from '../../data/faqs';
+import { useManagedContent } from '../../studio/content.jsx';
 
 export default function FaqSection() {
   const [openFaq, setOpenFaq] = useState(0);
+  const { faqs } = useManagedContent();
 
   return (
     <section className="border-t border-slate-200 bg-[#f5f8f8] py-16 sm:py-20">

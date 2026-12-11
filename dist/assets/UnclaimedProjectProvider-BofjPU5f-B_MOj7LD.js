@@ -1,0 +1,1 @@
+import{Ap as e,hg as t}from"./SanityStudio-7uAJ4G_G.js";import{Bt as n,Lt as r,Pt as i}from"./index-DQ0OeZzl.js";var a=t(),o=n(r(),1);i();function s(e){(0,a.c)(2);let{children:t}=e;return t}function c(){return(0,o.use)(e)}export{c as n,s as t};

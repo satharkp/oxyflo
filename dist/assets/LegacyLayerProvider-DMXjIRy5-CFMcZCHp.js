@@ -1,0 +1,1 @@
+import{Rp as e,Vh as t,hg as n}from"./SanityStudio-7uAJ4G_G.js";import{Bt as r,Lt as i,Pt as a}from"./index-DQ0OeZzl.js";var o=n(),s=r(i(),1),c=a();function l(){return(0,s.use)(e)}function u(e){let n=(0,o.c)(3),{children:r,zOffset:i}=e,a=l()[i],s;return n[0]!==r||n[1]!==a?(s=(0,c.jsx)(t,{zOffset:a,children:r}),n[0]=r,n[1]=a,n[2]=s):s=n[2],s}export{l as n,u as t};

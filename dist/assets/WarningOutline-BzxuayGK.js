@@ -1,0 +1,1 @@
+export{Ey as WarningOutlineIcon,Ey as default}from"./SanityStudio-7uAJ4G_G.js";

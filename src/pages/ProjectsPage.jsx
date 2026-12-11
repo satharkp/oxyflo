@@ -2,19 +2,10 @@ import ResourceDownloads from '../components/resources/ResourceDownloads';
 import { Link } from '../router/Router';
 import { MapPin, ShieldCheck, Download, Sparkles } from 'lucide-react';
 import PageHero from '../components/layout/PageHero';
+import { useManagedContent } from '../studio/content.jsx';
 
 export default function ProjectsPage() {
-  const galleryPhotos = [
-    { src: '/catalog/pdf1_img_38.jpg', title: 'Palakkad Contemporary Villa', profile: 'Roman Series (Blend Red)' },
-    { src: '/catalog/pdf1_img_39.jpg', title: 'Luxury Sloping Roof Estate', profile: 'Roman Series (Roman Red)' },
-    { src: '/catalog/pdf1_img_40.jpg', title: 'Malappuram Modern Home', profile: 'New Bond Series (Bond Grey)' },
-    { src: '/catalog/pdf1_img_41.jpg', title: 'Two-Story Kerala Residence', profile: 'New Bond Series (Bond Green)' },
-    { src: '/catalog/pdf1_img_42.jpg', title: 'Kozhikode Coastal Bungalow', profile: 'New Shingle Series (Charcoal Blend)' },
-    { src: '/catalog/pdf1_img_43.jpg', title: 'Multi-Pitch Contemporary Villa', profile: 'New Shingle Series (Ruby Red)' },
-    { src: '/catalog/pdf1_img_44.jpg', title: 'Wayanad Hillside Estate', profile: 'Tudor Series (Blue Rock)' },
-    { src: '/catalog/pdf1_img_45.jpg', title: 'Executive Bungalow Roof', profile: 'Stone-Coated Galvalume Core' },
-    { src: '/catalog/pdf1_img_46.jpg', title: 'Traditional Kerala Sloping Elevation', profile: 'Auxylite / AuxyShield' }
-  ];
+  const { projectGallery: galleryPhotos } = useManagedContent();
 
   return (
     <div className="bg-[#f8fafb] min-h-screen">
@@ -44,7 +35,7 @@ export default function ProjectsPage() {
               >
                 <div className="aspect-[4/3] w-full overflow-hidden bg-slate-100">
                   <img
-                    src={photo.src}
+                    src={photo.image || photo.src}
                     alt={photo.title}
                     className="h-full w-full object-cover transition duration-700 group-hover:scale-105"
                   />
@@ -52,7 +43,7 @@ export default function ProjectsPage() {
                 <div className="absolute inset-0 bg-gradient-to-t from-[#06171b]/90 via-transparent to-transparent opacity-80 group-hover:opacity-95 transition-opacity" />
                 <div className="absolute bottom-4 left-5 right-5 text-white">
                   <span className="text-[13px] font-bold uppercase tracking-wider text-cyan-300">
-                    {photo.profile}
+                    {photo.system || photo.profile}
                   </span>
                   <h4 className="font-heading text-base font-extrabold text-white mt-0.5">
                     {photo.title}

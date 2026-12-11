@@ -1,0 +1,1 @@
+import{hg as e}from"./SanityStudio-7uAJ4G_G.js";import{t}from"./CommonDateRange-1HU21cXI-DT-PNx2Y.js";import{Pt as n}from"./index-DQ0OeZzl.js";var r=e(),i=n();function a(e){let n=(0,r.c)(2),a;return n[0]===e?a=n[1]:(a=(0,i.jsx)(t,{...e,isDateTime:!0}),n[0]=e,n[1]=a),a}export{a as default};

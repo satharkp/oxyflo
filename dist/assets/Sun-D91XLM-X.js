@@ -1,0 +1,1 @@
+export{My as SunIcon,My as default}from"./SanityStudio-7uAJ4G_G.js";

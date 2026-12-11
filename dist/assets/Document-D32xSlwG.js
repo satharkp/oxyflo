@@ -1,0 +1,1 @@
+export{Zy as DocumentIcon,Zy as default}from"./SanityStudio-7uAJ4G_G.js";

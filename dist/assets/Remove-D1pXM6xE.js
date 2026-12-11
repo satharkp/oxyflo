@@ -1,0 +1,1 @@
+export{By as RemoveIcon,By as default}from"./SanityStudio-7uAJ4G_G.js";

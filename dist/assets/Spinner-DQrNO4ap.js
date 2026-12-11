@@ -1,0 +1,1 @@
+export{Ny as SpinnerIcon,Ny as default}from"./SanityStudio-7uAJ4G_G.js";

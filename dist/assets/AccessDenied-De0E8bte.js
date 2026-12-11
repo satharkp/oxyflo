@@ -1,0 +1,1 @@
+export{ub as AccessDeniedIcon,ub as default}from"./SanityStudio-7uAJ4G_G.js";

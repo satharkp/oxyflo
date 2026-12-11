@@ -1,0 +1,82 @@
+import { createClient } from '@sanity/client';
+import { createContext, useContext, useEffect, useState } from 'react';
+import { products as localProducts } from '../data/products';
+import { projects as localProjects, projectGallery as localProjectGallery } from '../data/projects';
+import { faqs as localFaqs } from '../data/faqs';
+
+const ContentContext = createContext(null);
+const projectId = import.meta.env.VITE_SANITY_PROJECT_ID;
+const dataset = import.meta.env.VITE_SANITY_DATASET || 'production';
+const client = projectId
+  ? createClient({ projectId, dataset, apiVersion: '2026-12-11', useCdn: true, perspective: 'published' })
+  : null;
+
+const query = `{
+  "products": *[_type == "product" && defined(slug.current)] | order(order asc) {
+    "id": slug.current, isVisible, name, category, tag, subtitle, badge, overview,
+    "image": image.asset->url, "gallery": gallery[].asset->url, imageFit, imageBackground,
+    "specs": specs[]{label, value},
+    "colors": colors[]{name, hex, "image": image.asset->url},
+    idealFor
+  },
+  "projects": *[_type == "project" && defined(slug.current)] | order(order asc) {
+    "id": slug.current, isVisible, title, location, system, "image": image.asset->url, badge, metric, description
+  },
+  "faqs": *[_type == "faq"] | order(order asc) {"q": question, "a": answer, isVisible},
+  "testimonials": *[_type == "testimonial"] | order(order asc) {
+    quote, customerName, role, "image": photo.asset->url, isVisible
+  }
+}`;
+
+export function ManagedContentProvider({ children }) {
+  const [managed, setManaged] = useState(null);
+
+  useEffect(() => {
+    if (!client) return undefined;
+    let active = true;
+    client.fetch(query).then((result) => {
+      if (!active) return;
+      const productEdits = new Map((result.products || []).map((item) => [item.id, {
+        ...Object.fromEntries(Object.entries(item).filter(([, value]) => value !== undefined)),
+        ...(item.specs ? { specs: item.specs.map(({ label, value }) => [label, value]) } : {}),
+        ...(item.colors ? { colors: item.colors.map((color) => ({ ...color, image: color.image || undefined })) } : {})
+      }]));
+      const projectEdits = new Map((result.projects || []).map((item) => [item.id, {
+        ...item,
+        title: item.location ? `${item.title} • ${item.location}` : item.title
+      }]));
+      const faqEdits = new Map((result.faqs || []).map((item) => [item.q, item]));
+      const mergeVisible = (localItems, edits, getId) => {
+        const merged = localItems.filter((item) => edits.get(getId(item))?.isVisible !== false)
+          .map((item) => ({ ...item, ...edits.get(getId(item)) }));
+        const localIds = new Set(localItems.map(getId));
+        for (const [id, item] of edits) {
+          if (!localIds.has(id) && item.isVisible !== false) merged.push(item);
+        }
+        return merged;
+      };
+      setManaged({
+        products: mergeVisible(localProducts, productEdits, (item) => item.id),
+        projects: mergeVisible(localProjects, projectEdits, (item) => item.id),
+        projectGallery: mergeVisible(localProjectGallery, projectEdits, (item) => item.id),
+        faqs: mergeVisible(localFaqs, faqEdits, (item) => item.q),
+        testimonials: (result.testimonials || []).filter((item) => item.isVisible !== false)
+      });
+    }).catch(() => {
+      if (active) setManaged({ products: localProducts, projects: localProjects, projectGallery: localProjectGallery, faqs: localFaqs, testimonials: [] });
+    });
+    return () => { active = false; };
+  }, []);
+
+  return <ContentContext.Provider value={managed}>{children}</ContentContext.Provider>;
+}
+
+export function useManagedContent() {
+  return useContext(ContentContext) || {
+    products: localProducts,
+    projects: localProjects,
+    projectGallery: localProjectGallery,
+    faqs: localFaqs,
+    testimonials: []
+  };
+}

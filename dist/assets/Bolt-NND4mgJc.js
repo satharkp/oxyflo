@@ -1,0 +1,1 @@
+export{sb as BoltIcon,sb as default}from"./SanityStudio-7uAJ4G_G.js";

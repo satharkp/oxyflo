@@ -1,7 +1,9 @@
 import { ArrowRight, MessageSquareQuote, ShieldCheck } from 'lucide-react';
 import { Link } from '../../router/Router';
+import { useManagedContent } from '../../studio/content.jsx';
 
 export default function TestimonialsSection() {
+  const { testimonials } = useManagedContent();
   return (
     <section className="overflow-hidden border-y border-slate-200 bg-white py-16 sm:py-20" aria-labelledby="testimonials-heading">
       <div className="mx-auto grid max-w-[1380px] items-center gap-8 px-5 sm:px-8 lg:grid-cols-12 lg:gap-12">
@@ -22,7 +24,20 @@ export default function TestimonialsSection() {
           </div>
         </div>
 
-        <div className="relative min-h-[300px] overflow-hidden rounded-3xl bg-[#0e323a] sm:min-h-[360px] lg:col-span-7">
+        {testimonials.length ? (
+          <div className="grid gap-4 sm:grid-cols-2 lg:col-span-7">
+            {testimonials.slice(0, 2).map((item) => (
+              <article key={item.customerName} className="rounded-3xl border border-slate-200 bg-[#f8fafb] p-6 sm:p-7">
+                <MessageSquareQuote size={25} className="mb-4 text-[#0785ad]" aria-hidden="true" />
+                <p className="text-base leading-7 text-slate-700">“{item.quote}”</p>
+                <div className="mt-6 border-t border-slate-200 pt-4">
+                  <p className="font-heading font-bold text-[#0e323a]">{item.customerName}</p>
+                  {item.role && <p className="mt-1 text-sm text-slate-500">{item.role}</p>}
+                </div>
+              </article>
+            ))}
+          </div>
+        ) : <div className="relative min-h-[300px] overflow-hidden rounded-3xl bg-[#0e323a] sm:min-h-[360px] lg:col-span-7">
           <img src="/catalog/pdf1_img_44.jpg" alt="Stone-coated roofing on a completed home in Kerala" loading="lazy" className="absolute inset-0 h-full w-full object-cover opacity-75" />
           <div className="absolute inset-0 bg-gradient-to-t from-[#06171b]/90 via-[#06171b]/20 to-transparent" />
           <div className="absolute inset-x-0 bottom-0 p-6 text-white sm:p-8">
@@ -30,7 +45,7 @@ export default function TestimonialsSection() {
             <p className="max-w-xl font-heading text-xl font-semibold leading-snug sm:text-2xl">Your story could help someone find the right roof for their home.</p>
             <p className="mt-2 text-sm text-white/75">Homeowners, builders and installers are welcome to get in touch.</p>
           </div>
-        </div>
+        </div>}
       </div>
     </section>
   );

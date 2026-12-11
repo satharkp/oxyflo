@@ -1,8 +1,9 @@
 import { ArrowRight, MapPin } from 'lucide-react';
-import { projects } from '../../data/projects';
 import { Link } from '../../router/Router';
+import { useManagedContent } from '../../studio/content.jsx';
 
 export default function ProjectsSection() {
+  const { projects } = useManagedContent();
   return (
     <section className="bg-[#f5f8f8] py-16 sm:py-20" id="projects">
       <div className="mx-auto max-w-[1380px] px-5 sm:px-8">

@@ -57,6 +57,18 @@ export const projects = [
   }
 ];
 
+export const projectGallery = [
+  { id: 'kerala-villa-palakkad', title: 'Palakkad Contemporary Villa', system: 'Roman Series (Blend Red)', image: '/catalog/pdf1_img_38.jpg', badge: 'Kerala Showcase' },
+  { id: 'gallery-luxury-sloping-estate', title: 'Luxury Sloping Roof Estate', system: 'Roman Series (Roman Red)', image: '/catalog/pdf1_img_39.jpg', badge: 'Stone-Coated Roofing' },
+  { id: 'kerala-residence-malappuram', title: 'Malappuram Modern Home', system: 'New Bond Series (Bond Grey)', image: '/catalog/pdf1_img_40.jpg', badge: 'Modern Sloping Roof' },
+  { id: 'gallery-two-story-residence', title: 'Two-Story Kerala Residence', system: 'New Bond Series (Bond Green)', image: '/catalog/pdf1_img_41.jpg', badge: 'Kerala Project' },
+  { id: 'coastal-estate-kozhikode', title: 'Kozhikode Coastal Bungalow', system: 'New Shingle Series (Charcoal Blend)', image: '/catalog/pdf1_img_42.jpg', badge: 'Coastal Roofing' },
+  { id: 'gallery-multi-pitch-villa', title: 'Multi-Pitch Contemporary Villa', system: 'New Shingle Series (Ruby Red)', image: '/catalog/pdf1_img_43.jpg', badge: 'Stone-Coated Roofing' },
+  { id: 'highland-retreat-wayanad', title: 'Wayanad Hillside Estate', system: 'Tudor Series (Blue Rock)', image: '/catalog/pdf1_img_44.jpg', badge: 'Hillside Architecture' },
+  { id: 'gallery-executive-bungalow', title: 'Executive Bungalow Roof', system: 'Stone-Coated Galvalume Core', image: '/catalog/pdf1_img_45.jpg', badge: 'Kerala Project' },
+  { id: 'gallery-traditional-kerala-roof', title: 'Traditional Kerala Sloping Elevation', system: 'Auxylite / AuxyShield', image: '/catalog/pdf1_img_46.jpg', badge: 'Traditional Profile' }
+];
+
 export const resourceDownloads = [
   {
     id: 'brochure-stone',

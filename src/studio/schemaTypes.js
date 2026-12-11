@@ -1,0 +1,75 @@
+import { defineType, defineField } from 'sanity';
+
+const product = defineType({
+  name: 'product',
+  title: 'Products',
+  type: 'document',
+  fields: [
+    defineField({ name: 'name', title: 'Product name', type: 'string', validation: (rule) => rule.required() }),
+    defineField({ name: 'slug', title: 'Page address', type: 'slug', options: { source: 'name', maxLength: 80 }, validation: (rule) => rule.required() }),
+    defineField({ name: 'category', title: 'Category', type: 'string', options: { list: [{ title: 'Stone-coated steel', value: 'stone' }, { title: 'UPVC', value: 'upvc' }, { title: 'Accessories', value: 'accessories' }] }, validation: (rule) => rule.required() }),
+    defineField({ name: 'isVisible', title: 'Show on website', type: 'boolean', initialValue: true }),
+    defineField({ name: 'tag', title: 'Short label', type: 'string' }),
+    defineField({ name: 'subtitle', title: 'Subtitle', type: 'string' }),
+    defineField({ name: 'badge', title: 'Badge', type: 'string' }),
+    defineField({ name: 'overview', title: 'Description', type: 'text', rows: 4 }),
+    defineField({ name: 'image', title: 'Main product photo', type: 'image', options: { hotspot: true }, validation: (rule) => rule.required() }),
+    defineField({ name: 'gallery', title: 'Additional product photos', type: 'array', of: [{ type: 'image', options: { hotspot: true } }] }),
+    defineField({ name: 'imageFit', title: 'Image fit', type: 'string', options: { list: [{ title: 'Fit entire product', value: 'contain' }, { title: 'Fill image area', value: 'cover' }] } }),
+    defineField({ name: 'imageBackground', title: 'Image background color', type: 'string' }),
+    defineField({ name: 'specs', title: 'Specifications', type: 'array', of: [{ type: 'object', fields: [defineField({ name: 'label', title: 'Label', type: 'string' }), defineField({ name: 'value', title: 'Value', type: 'string' })] }] }),
+    defineField({ name: 'colors', title: 'Available colors', type: 'array', of: [{ type: 'object', fields: [defineField({ name: 'name', title: 'Color name', type: 'string' }), defineField({ name: 'hex', title: 'Swatch color (hex)', type: 'string' }), defineField({ name: 'image', title: 'Color product photo', type: 'image', options: { hotspot: true } })] }] }),
+    defineField({ name: 'idealFor', title: 'Ideal for', type: 'string' }),
+    defineField({ name: 'order', title: 'Display order', type: 'number', initialValue: 100 })
+  ],
+  preview: { select: { title: 'name', media: 'image' } }
+});
+
+const project = defineType({
+  name: 'project',
+  title: 'Projects',
+  type: 'document',
+  fields: [
+    defineField({ name: 'title', title: 'Project title', type: 'string', validation: (rule) => rule.required() }),
+    defineField({ name: 'slug', title: 'Content key', type: 'slug', options: { source: 'title', maxLength: 80 }, validation: (rule) => rule.required() }),
+    defineField({ name: 'isVisible', title: 'Show on website', type: 'boolean', initialValue: true }),
+    defineField({ name: 'location', title: 'Location', type: 'string' }),
+    defineField({ name: 'system', title: 'Roofing product used', type: 'string' }),
+    defineField({ name: 'image', title: 'Project photo', type: 'image', options: { hotspot: true }, validation: (rule) => rule.required() }),
+    defineField({ name: 'badge', title: 'Short label', type: 'string' }),
+    defineField({ name: 'metric', title: 'Project detail (optional)', type: 'string' }),
+    defineField({ name: 'description', title: 'Description', type: 'text', rows: 3 }),
+    defineField({ name: 'order', title: 'Display order', type: 'number', initialValue: 100 })
+  ],
+  preview: { select: { title: 'title', subtitle: 'location', media: 'image' } }
+});
+
+const faq = defineType({
+  name: 'faq',
+  title: 'FAQs',
+  type: 'document',
+  fields: [
+    defineField({ name: 'question', title: 'Question', type: 'string', validation: (rule) => rule.required() }),
+    defineField({ name: 'isVisible', title: 'Show on website', type: 'boolean', initialValue: true }),
+    defineField({ name: 'answer', title: 'Answer', type: 'text', rows: 4, validation: (rule) => rule.required() }),
+    defineField({ name: 'order', title: 'Display order', type: 'number', initialValue: 100 })
+  ],
+  preview: { select: { title: 'question' } }
+});
+
+const testimonial = defineType({
+  name: 'testimonial',
+  title: 'Testimonials',
+  type: 'document',
+  fields: [
+    defineField({ name: 'quote', title: 'Customer quote', type: 'text', rows: 4, validation: (rule) => rule.required() }),
+    defineField({ name: 'isVisible', title: 'Show on website', type: 'boolean', initialValue: true }),
+    defineField({ name: 'customerName', title: 'Customer name', type: 'string', validation: (rule) => rule.required() }),
+    defineField({ name: 'role', title: 'Role or location', type: 'string' }),
+    defineField({ name: 'photo', title: 'Customer or project photo (optional)', type: 'image', options: { hotspot: true } }),
+    defineField({ name: 'order', title: 'Display order', type: 'number', initialValue: 100 })
+  ],
+  preview: { select: { title: 'customerName', subtitle: 'role', media: 'photo' } }
+});
+
+export const schemaTypes = [product, project, faq, testimonial];

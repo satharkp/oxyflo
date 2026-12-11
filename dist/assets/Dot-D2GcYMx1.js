@@ -1,0 +1,1 @@
+export{Yy as DotIcon,Yy as default}from"./SanityStudio-7uAJ4G_G.js";

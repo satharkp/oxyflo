@@ -1,9 +1,11 @@
 import { useState, useMemo } from 'react';
-import { products, productCategories } from '../../data/products';
+import { productCategories } from '../../data/products';
+import { useManagedContent } from '../../studio/content.jsx';
 import ProductCard from './ProductCard';
 
 export default function ProductCatalog() {
   const [activeFilter, setActiveFilter] = useState('all');
+  const { products } = useManagedContent();
 
   const visibleProducts = useMemo(() => {
     return products.filter((p) => activeFilter === 'all' || p.category === activeFilter);

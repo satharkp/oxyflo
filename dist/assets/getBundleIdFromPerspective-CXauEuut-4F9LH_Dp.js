@@ -1,0 +1,1 @@
+import{$o as e,Ao as t,Hs as n,ns as r}from"./SanityStudio-7uAJ4G_G.js";function i(i){return r(i)?`published`:e(i)?`drafts`:t(i)?n(i._id):typeof i==`string`?i:`drafts`}export{i as t};

@@ -1,0 +1,1 @@
+import{Tc as e,hb as t,hg as n,tm as r}from"./SanityStudio-7uAJ4G_G.js";import{J as i}from"./index-DQ0OeZzl.js";var a=n(),o={value:null,loading:!0};function s(){let n=(0,a.c)(2),s=e(),l;return n[0]===s?l=n[1]:(l=s.getOrganizationId().pipe(i(c),t({value:null,loading:!0})),n[0]=s,n[1]=l),r(l,o)}function c(e){return{value:e,loading:!1}}export{s as t};

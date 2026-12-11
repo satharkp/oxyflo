@@ -1,7 +1,10 @@
+import { lazy, Suspense } from 'react';
 import { RouterProvider, useRouter } from './router/Router';
 import Navbar from './components/layout/Navbar';
 import Footer from './components/layout/Footer';
 import MobileContact from './components/layout/MobileContact';
+import { ManagedContentProvider } from './studio/content.jsx';
+import StudioSetup from './studio/StudioSetup';
 
 import HomePage from './pages/HomePage';
 import ProductsPage from './pages/ProductsPage';
@@ -12,8 +15,15 @@ import EstimatorPage from './pages/EstimatorPage';
 import ProjectsPage from './pages/ProjectsPage';
 import ContactPage from './pages/ContactPage';
 
+const SanityStudio = lazy(() => import('./studio/SanityStudio'));
+
 function PageContent() {
   const { path } = useRouter();
+
+  if (path === '/studio') {
+    if (!import.meta.env.VITE_SANITY_PROJECT_ID) return <StudioSetup />;
+    return <Suspense fallback={<div className="min-h-screen bg-white p-8 text-slate-600">Opening the content editor…</div>}><SanityStudio /></Suspense>;
+  }
 
   const renderCurrentPage = () => {
     // Individual product detail page: /products/:id
@@ -55,7 +65,9 @@ function PageContent() {
 export default function App() {
   return (
     <RouterProvider>
-      <PageContent />
+      <ManagedContentProvider>
+        <PageContent />
+      </ManagedContentProvider>
     </RouterProvider>
   );
 }

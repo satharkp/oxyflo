@@ -1,0 +1,1 @@
+import{Bt as e,Lt as t}from"./index-DQ0OeZzl.js";import{Xf as n}from"./SanityStudio-7uAJ4G_G.js";var r=e(t(),1);function i(){let e=(0,r.use)(n);if(!e)throw Error(`PaneLayout: missing context value`);return e}export{i as t};

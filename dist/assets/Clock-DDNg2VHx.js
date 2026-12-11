@@ -1,0 +1,1 @@
+export{tb as ClockIcon,tb as default}from"./SanityStudio-7uAJ4G_G.js";

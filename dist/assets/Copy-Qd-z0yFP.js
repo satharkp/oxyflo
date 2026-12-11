@@ -1,0 +1,1 @@
+export{$y as CopyIcon,$y as default}from"./SanityStudio-7uAJ4G_G.js";

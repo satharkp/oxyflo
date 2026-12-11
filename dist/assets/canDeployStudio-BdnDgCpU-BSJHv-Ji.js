@@ -1,0 +1,1 @@
+import{R as e,Z as t,nt as n}from"./index-DQ0OeZzl.js";import{Vs as r}from"./SanityStudio-7uAJ4G_G.js";function i(e){return!!(e?.[`sanity.project`])?.some(e=>e.grants.some(e=>e.name===`deployStudio`))}function a(a){return a.config().projectId?t(r(a).pipe(e(()=>n({})))).then(i):Promise.resolve(!1)}export{i as n,a as t};
