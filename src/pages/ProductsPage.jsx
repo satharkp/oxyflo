@@ -1,12 +1,14 @@
 import { useState, useMemo } from 'react';
-import { products, productCategories } from '../data/products';
+import { productCategories } from '../data/products';
 import { Link } from '../router/Router';
 import { ArrowRight, ShieldCheck } from 'lucide-react';
 import PageHero from '../components/layout/PageHero';
 import ProductCard from '../components/products/ProductCard';
+import { useManagedContent } from '../studio/content.jsx';
 
 export default function ProductsPage() {
   const [activeFilter, setActiveFilter] = useState('all');
+  const { products } = useManagedContent();
 
   const visibleProducts = useMemo(() => {
     return products.filter((p) => activeFilter === 'all' || p.category === activeFilter);
