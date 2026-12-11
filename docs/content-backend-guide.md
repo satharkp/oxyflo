@@ -10,7 +10,7 @@
 
 ## What is wired up
 
-The site can read published product, project, FAQ, and testimonial documents. Product documents can include a main image, extra gallery photos, color swatches, and specs. A document with the same slug as a current product/project or the same question as a current FAQ edits that existing entry. New documents are added to the list. Turning off **Show on website** hides the matching entry. If Sanity is not connected or cannot be reached, the current in-code content still renders.
+The site can read published product, project, FAQ, and testimonial documents. Product documents can include a main image, extra gallery photos, color swatches, and specs. A document with the same slug as a current product/project or the same question as a current FAQ edits that existing entry. New documents are added to the list. Turning off **Show on website** hides the matching entry from every public listing and direct product route after you publish. When Sanity is configured, the site waits for the published visibility list and hides managed content if Sanity cannot be reached, so hidden items never reappear from the bundled catalogue. If Sanity is not configured, the bundled catalogue is used.
 
 The contact form is not part of this first content connection: it currently opens WhatsApp for the visitor to send a message. Saving enquiries privately needs a separate decision about the recipient, storage, and spam protection.
 
@@ -26,7 +26,7 @@ The project ID and dataset identify public, published content and may be bundled
 
 ## Learning the update flow
 
-When the client edits a product and presses **Publish**, Sanity validates and saves that document. The website's content connection requests the published records, and React redraws the catalogue from the returned data. Drafts remain private to signed-in editors. The existing local data is used when the content space has not yet been configured or is temporarily unreachable.
+When the client edits a product and presses **Publish**, Sanity validates and saves that document. The website's content connection requests the published records, and React redraws the catalogue from the returned data. Drafts remain private to signed-in editors. The bundled data is used only before a Sanity project is configured. If a configured content space is temporarily unreachable, the site hides Sanity-managed items until it can confirm their published visibility.
 
 ## Current setup status
 
