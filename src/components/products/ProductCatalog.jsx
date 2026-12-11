@@ -10,7 +10,7 @@ export default function ProductCatalog() {
 
   const visibleProducts = useMemo(() => {
     return products.filter((p) => activeFilter === 'all' || p.category === activeFilter);
-  }, [activeFilter]);
+  }, [products, activeFilter]);
 
   return (
     <section className="bg-white py-16 sm:py-20" id="products">
