@@ -6,82 +6,124 @@ import PageHero from '../components/layout/PageHero';
 import ProductCard from '../components/products/ProductCard';
 import { useManagedContent } from '../studio/content.jsx';
 
+const categoryCards = [
+  {
+    id: 'stone',
+    title: 'Stone-Coated Steel',
+    subtitle: 'Auxylite & AuxyShield',
+    description: 'Explore Roman, Bond, Shingle, Tudor, and other stone-coated roofing profiles.',
+    image: '/catalog/roman-blend-red.jpg'
+  },
+  {
+    id: 'upvc',
+    title: 'UPVC 4-Layer Composites',
+    subtitle: 'Spanish Wave & Trapezoidal',
+    description: 'Browse lightweight, weather-resistant UPVC roofing sheets for homes and industry.',
+    image: '/catalog/oxybuild-upvc-spanish-green.webp'
+  },
+  {
+    id: 'accessories',
+    title: 'Accessories & Other Products',
+    subtitle: 'Complete your roofing system',
+    description: 'Find ridge and flashing systems, rainwater cutters, and other useful products.',
+    image: '/catalog/pdf2_img_06.jpg'
+  }
+];
+
 export default function ProductsPage() {
   const [activeFilter, setActiveFilter] = useState(null);
   const { products } = useManagedContent();
 
   const visibleProducts = useMemo(() => {
-    return activeFilter ? products.filter((p) => p.category === activeFilter) : [];
+    return activeFilter ? products.filter((product) => product.category === activeFilter) : [];
   }, [products, activeFilter]);
 
   return (
     <div className="bg-[#f8fafb] min-h-screen">
-      <PageHero eyebrow="OxyFlo product range" title="Roofing profiles for homes and industry" description="Compare stone-coated steel, four-layer UPVC sheets, and matching roof accessories." />
+      <PageHero eyebrow="OxyFlo product range" title="Roofing profiles for homes and industry" description="Choose a product family to explore the profiles, materials, and accessories in that group." />
 
-      <section className="border-b border-slate-200 bg-white py-5">
-        <div className="mx-auto flex max-w-[1380px] flex-wrap items-center gap-2 px-4 sm:px-8">
-          <span className="mr-2 text-xs font-semibold text-slate-500">Browse by type</span>
-          {productCategories.filter((tab) => tab.id !== 'all').map((tab) => (
-            <button key={tab.id} type="button" onClick={() => setActiveFilter(tab.id)} aria-pressed={activeFilter === tab.id}
-              className={`rounded-full px-4 py-2 text-xs font-semibold transition ${activeFilter === tab.id ? 'bg-[#0e323a] text-white' : 'border border-slate-200 bg-white text-slate-700 hover:border-cyan-600 hover:text-[#0785ad]'}`}>
-              {tab.label}
-            </button>
-          ))}
+      <section className="bg-white py-10 sm:py-14">
+        <div className="mx-auto max-w-[1380px] px-4 sm:px-8">
+          <div className="mb-6">
+            <p className="text-xs font-bold uppercase tracking-[0.16em] text-[#0785ad]">Browse by category</p>
+            <h2 className="mt-2 font-heading text-2xl font-bold text-[#0e323a] sm:text-3xl">Choose a product family</h2>
+          </div>
+          <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+            {categoryCards.map((category) => {
+              const count = products.filter((product) => product.category === category.id).length;
+              const selected = activeFilter === category.id;
+              return (
+                <button
+                  key={category.id}
+                  type="button"
+                  onClick={() => setActiveFilter(category.id)}
+                  aria-pressed={selected}
+                  className={`group overflow-hidden rounded-2xl border bg-white text-left shadow-sm transition hover:-translate-y-1 hover:shadow-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0785ad] focus-visible:ring-offset-2 ${selected ? 'border-[#0785ad] ring-2 ring-[#0785ad]' : 'border-slate-200 hover:border-[#0785ad]/60'}`}
+                >
+                  <div className="aspect-[16/9] overflow-hidden bg-[#f4f8f9]">
+                    <img src={category.image} alt="" loading="lazy" className="h-full w-full object-cover transition duration-500 group-hover:scale-[1.03]" />
+                  </div>
+                  <div className="p-5 sm:p-6">
+                    <p className="text-xs font-bold uppercase tracking-[0.14em] text-[#0785ad]">{category.subtitle}</p>
+                    <h3 className="mt-2 font-heading text-xl font-bold text-[#0e323a]">{category.title}</h3>
+                    <p className="mt-2 min-h-12 text-sm leading-6 text-slate-600">{category.description}</p>
+                    <span className="mt-4 inline-flex items-center gap-2 text-sm font-bold text-[#0785ad]">
+                      {selected ? 'Showing this category' : 'View products'}
+                      <ArrowRight size={16} />
+                    </span>
+                    <span className="mt-2 block text-xs text-slate-500">{count} {count === 1 ? 'product' : 'products'}</span>
+                  </div>
+                </button>
+              );
+            })}
+          </div>
         </div>
       </section>
 
-      {/* Only show the products in the selected category. */}
-      <section className="py-16 md:py-20">
-        <div className="mx-auto max-w-[1380px] px-4 md:px-8">
-          {activeFilter ? (
-            <>
-              <p className="mb-6 text-sm font-semibold text-slate-600">
-                Showing {productCategories.find((tab) => tab.id === activeFilter)?.label}
-              </p>
+      {activeFilter && (
+        <section className="py-12 md:py-16" aria-live="polite">
+          <div className="mx-auto max-w-[1380px] px-4 md:px-8">
+            <div className="mb-6 flex flex-wrap items-end justify-between gap-4">
+              <div>
+                <p className="text-xs font-bold uppercase tracking-[0.16em] text-[#0785ad]">Selected category</p>
+                <h2 className="mt-1 font-heading text-2xl font-bold text-[#0e323a] sm:text-3xl">
+                  {categoryCards.find((category) => category.id === activeFilter)?.title}
+                </h2>
+              </div>
+              <button type="button" onClick={() => setActiveFilter(null)} className="min-h-10 rounded-lg border border-slate-300 bg-white px-4 py-2 text-sm font-semibold text-[#0e323a] transition hover:border-[#0785ad] hover:text-[#0785ad]">
+                Back to categories
+              </button>
+            </div>
+            {visibleProducts.length ? (
               <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
                 {visibleProducts.map((item) => <ProductCard item={item} key={item.id} />)}
               </div>
-              {visibleProducts.length === 0 && (
-                <p className="rounded-2xl border border-slate-200 bg-white px-5 py-10 text-center text-sm text-slate-600">
-                  No products are currently available in this category.
-                </p>
-              )}
-            </>
-          ) : (
-            <div className="rounded-2xl border border-slate-200 bg-white px-5 py-10 text-center">
-              <h2 className="font-heading text-xl font-bold text-[#0e323a]">Choose a product category</h2>
-              <p className="mt-2 text-sm text-slate-600">Select Stone-Coated Steel, UPVC, or Accessories above to view only that group.</p>
-            </div>
-          )}
+            ) : (
+              <p className="rounded-2xl border border-slate-200 bg-white px-5 py-10 text-center text-sm text-slate-600">
+                No products are currently available in this category.
+              </p>
+            )}
+          </div>
+        </section>
+      )}
 
-          {/* 10-Year Warranty & Quality Banner */}
-          <div
-            className="mt-16 rounded-3xl p-8 sm:p-12 text-white shadow-xl flex flex-col md:flex-row items-center justify-between gap-8"
-            style={{ backgroundColor: '#06171b' }}
-          >
+      <section className="pb-14 md:pb-20">
+        <div className="mx-auto max-w-[1380px] px-4 md:px-8">
+          <div className="rounded-3xl p-8 text-white shadow-xl sm:p-12 md:flex md:items-center md:justify-between md:gap-8" style={{ backgroundColor: '#06171b' }}>
             <div>
-              <div className="inline-flex items-center gap-2 rounded-full px-3.5 py-1 text-xs font-bold uppercase tracking-wider text-cyan-300 bg-cyan-950/60 border border-cyan-400/30 mb-3">
+              <div className="mb-3 inline-flex items-center gap-2 rounded-full border border-cyan-400/30 bg-cyan-950/60 px-3.5 py-1 text-xs font-bold uppercase tracking-wider text-cyan-300">
                 <ShieldCheck size={14} /> Warranty varies by product
               </div>
-              <h3 className="font-heading text-2xl sm:text-3xl font-extrabold text-white">
-                Looking for Custom Project Cuts or Purlin Guidelines?
-              </h3>
-              <p className="mt-2 text-sm text-slate-300 max-w-xl font-normal leading-relaxed">
+              <h2 className="font-heading text-2xl font-extrabold text-white sm:text-3xl">Looking for custom project cuts or purlin guidelines?</h2>
+              <p className="mt-2 max-w-xl text-sm leading-relaxed text-slate-300">
                 Warranty terms differ across profiles. Contact Hadhi Aqua Lines to confirm the applicable cover, product availability, and installation guidelines for your selection.
               </p>
             </div>
-            <div className="flex flex-wrap gap-3 shrink-0">
-              <Link
-                href="/estimator"
-                className="rounded-xl px-6 py-3.5 text-xs font-bold uppercase tracking-wider text-white shadow-md hover:brightness-110 transition"
-                style={{ backgroundColor: '#0995c2' }}
-              >
+            <div className="mt-6 flex shrink-0 flex-wrap gap-3 md:mt-0">
+              <Link href="/estimator" className="rounded-xl px-6 py-3.5 text-xs font-bold uppercase tracking-wider text-white shadow-md transition hover:brightness-110" style={{ backgroundColor: '#0995c2' }}>
                 Launch Roof Estimator
               </Link>
-              <Link
-                href="/contact"
-                className="rounded-xl border border-white/20 bg-white/10 px-5 py-3.5 text-xs font-bold text-white hover:bg-white/20 transition"
-              >
+              <Link href="/contact" className="rounded-xl border border-white/20 bg-white/10 px-5 py-3.5 text-xs font-bold text-white transition hover:bg-white/20">
                 Order Free Sample Box
               </Link>
             </div>
@@ -91,4 +133,3 @@ export default function ProductsPage() {
     </div>
   );
 }
-
