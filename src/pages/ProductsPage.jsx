@@ -11,7 +11,7 @@ export default function ProductsPage() {
   const { products } = useManagedContent();
 
   const visibleProducts = useMemo(() => {
-    return products.filter((p) => activeFilter === 'all' || p.category === activeFilter);
+    return activeFilter ? products.filter((p) => p.category === activeFilter) : [];
   }, [products, activeFilter]);
 
   return (
