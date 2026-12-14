@@ -22,11 +22,11 @@ const categoryCards = [
     image: '/catalog/oxybuild-upvc-spanish-green.webp'
   },
   {
-    id: 'accessories',
-    title: 'Accessories & Other Products',
-    subtitle: 'Complete your roofing system',
-    description: 'Find ridge and flashing systems, rainwater cutters, and other useful products.',
-    image: '/catalog/pdf2_img_06.jpg'
+    id: 'rainwater-cutter',
+    title: 'Rainwater Cutter',
+    subtitle: 'Rainwater management',
+    description: 'View the Rainwater Cutter for protecting walls from roof runoff.',
+    image: '/catalog/oxybuild-rainwater-cutter.webp'
   }
 ];
 
@@ -35,8 +35,17 @@ export default function ProductsPage() {
   const { products } = useManagedContent();
 
   const visibleProducts = useMemo(() => {
-    return activeFilter ? products.filter((product) => product.category === activeFilter) : [];
+    if (activeFilter === 'rainwater-cutter') {
+      return products.filter((product) => product.id === 'rainwater-cutter');
+    }
+    return activeFilter
+      ? products.filter((product) => product.category === activeFilter && product.id !== 'waterproof-accessories')
+      : [];
   }, [products, activeFilter]);
+  const fittingProduct = products.find((product) => product.id === 'waterproof-accessories');
+  const categoryProductCount = (categoryId) => categoryId === 'rainwater-cutter'
+    ? products.filter((product) => product.id === 'rainwater-cutter').length
+    : products.filter((product) => product.category === categoryId && product.id !== 'waterproof-accessories').length;
 
   return (
     <div className="bg-[#f8fafb] min-h-screen">
@@ -50,7 +59,7 @@ export default function ProductsPage() {
           </div>
           <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
             {categoryCards.map((category) => {
-              const count = products.filter((product) => product.category === category.id).length;
+              const count = categoryProductCount(category.id);
               const selected = activeFilter === category.id;
               return (
                 <button
@@ -102,6 +111,20 @@ export default function ProductsPage() {
               <p className="rounded-2xl border border-slate-200 bg-white px-5 py-10 text-center text-sm text-slate-600">
                 No products are currently available in this category.
               </p>
+            )}
+            {fittingProduct && ['stone', 'upvc'].includes(activeFilter) && (
+              <div className="mt-14 border-t border-slate-200 pt-10">
+                <p className="text-xs font-bold uppercase tracking-[0.16em] text-[#0785ad]">Matching fittings</p>
+                <h3 className="mt-2 font-heading text-2xl font-bold text-[#0e323a]">
+                  Fittings for {activeFilter === 'stone' ? 'Stone-Coated Steel' : 'UPVC 4-Layer Composite Sheets'}
+                </h3>
+                <p className="mt-2 mb-6 max-w-2xl text-sm leading-6 text-slate-600">
+                  This ridge and flashing system is available for the selected roofing type.
+                </p>
+                <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
+                  <ProductCard item={fittingProduct} />
+                </div>
+              </div>
             )}
           </div>
         </section>
