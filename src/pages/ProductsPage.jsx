@@ -1,4 +1,8 @@
 import { useState, useMemo } from 'react';
+<<<<<<< HEAD
+=======
+import { productCategories } from '../data/products';
+>>>>>>> 98531f9 (CORS resloved)
 import { Link } from '../router/Router';
 import { ArrowRight, ShieldCheck } from 'lucide-react';
 import PageHero from '../components/layout/PageHero';
@@ -6,8 +10,13 @@ import ProductCard from '../components/products/ProductCard';
 import { useManagedContent } from '../studio/content.jsx';
 
 export default function ProductsPage() {
+<<<<<<< HEAD
   const [activeFilter, setActiveFilter] = useState(null);
   const { products, categories, isLoading } = useManagedContent();
+=======
+  const [activeFilter, setActiveFilter] = useState('all');
+  const { products } = useManagedContent();
+>>>>>>> 98531f9 (CORS resloved)
 
   const productBelongsToCategory = (product, categoryId) => {
     const additionalCategories = product.additionalCategories || [];
