@@ -10,12 +10,10 @@ export default function ProductsPage() {
   const { products, categories, isLoading } = useManagedContent();
 
   const productBelongsToCategory = (product, categoryId) => {
-    const additionalCategories = product.additionalCategories || [];
     if (categoryId === 'rainwater-cutter') {
-      return product.id === 'rainwater-cutter' || product.category === categoryId || additionalCategories.includes(categoryId);
+      return product.id === 'rainwater-cutter' || product.category === categoryId;
     }
     return product.category === categoryId
-      || additionalCategories.includes(categoryId)
       || (product.id === 'waterproof-accessories' && ['stone', 'upvc'].includes(categoryId));
   };
   const visibleProducts = useMemo(() => {
