@@ -31,7 +31,7 @@ const client = projectId
 const query = `{
   "categories": *[_type == "productCategory"] | order(order asc) {"id": key, isVisible, title, subtitle, description, "image": image.asset->url, order},
   "products": *[_type == "product" && defined(slug.current)] | order(order asc) {
-    "id": slug.current, isVisible, name,
+    "documentId": _id, "id": slug.current, isVisible, name,
     "category": coalesce(categoryRef->key, category),
     "additionalCategories": coalesce(additionalCategoryRefs[]->key, additionalCategories),
     tag, subtitle, badge, overview,
@@ -65,11 +65,16 @@ export function ManagedContentProvider({ children }) {
       try {
         const result = await client.fetch(query);
         if (!active) return;
-        const productEdits = new Map((result.products || []).map((item) => [item.id, {
-          ...Object.fromEntries(Object.entries(item).filter(([, value]) => value !== undefined)),
-          ...(item.specs ? { specs: item.specs.map(({ label, value }) => [label, value]) } : {}),
-          ...(item.colors ? { colors: item.colors.map((color) => ({ ...color, image: color.image || undefined })) } : {})
-        }]));
+        const productEdits = new Map((result.products || []).map((item) => {
+          const stableId = item.documentId?.startsWith('product-')
+            ? item.documentId.slice('product-'.length)
+            : item.id;
+          return [stableId, {
+            ...Object.fromEntries(Object.entries(item).filter(([, value]) => value !== undefined)),
+            ...(item.specs ? { specs: item.specs.map(({ label, value }) => [label, value]) } : {}),
+            ...(item.colors ? { colors: item.colors.map((color) => ({ ...color, image: color.image || undefined })) } : {})
+          }];
+        }));
         const projectEdits = new Map((result.projects || []).map((item) => [item.id, {
           ...item,
           title: item.location ? `${item.title} • ${item.location}` : item.title
