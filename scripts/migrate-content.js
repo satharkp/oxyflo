@@ -73,6 +73,7 @@ for (const doc of docs) {
       name: doc.name,
       slug: { _type: 'slug', current: doc.id },
       category: doc.category,
+      additionalCategories: doc.additionalCategories,
       tag: doc.tag,
       subtitle: doc.subtitle,
       badge: doc.badge,
