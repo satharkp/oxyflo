@@ -12,7 +12,7 @@ const productCategory = defineType({
       description: 'A unique lowercase ID for this category, for example: solar-roofing. Use this key to assign products to this group.',
       validation: (rule) => rule.required().regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/).custom(async (value, context) => {
         if (!value) return true;
-        const documentId = context.document?._id?.replace(/^drafts\\./, '');
+        const documentId = context.document?._id?.replace(/^drafts\./, '');
         if (!documentId) return true;
         const client = context.getClient({ apiVersion: '2026-12-11' });
         const duplicate = await client.fetch(
@@ -51,6 +51,7 @@ const product = defineType({
       name: 'additionalCategoryRefs',
       title: 'Also show under categories',
       type: 'array',
+      hidden: true,
       description: 'Optional: choose other category cards that should also include this product.',
       of: [{ type: 'reference', to: [{ type: 'productCategory' }] }]
     }),
