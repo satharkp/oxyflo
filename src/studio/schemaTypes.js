@@ -1,5 +1,21 @@
 import { defineType, defineField } from 'sanity';
 
+const productCategory = defineType({
+  name: 'productCategory',
+  title: 'Product Category Cards',
+  type: 'document',
+  fields: [
+    defineField({ name: 'key', title: 'Category key', type: 'string', description: 'Keep this key unchanged so the card stays connected to its product group.', options: { list: [{ title: 'Stone-Coated Steel', value: 'stone' }, { title: 'UPVC 4-Layer Composites', value: 'upvc' }, { title: 'Rainwater Cutter', value: 'rainwater-cutter' }] }, validation: (rule) => rule.required() }),
+    defineField({ name: 'isVisible', title: 'Show on website', type: 'boolean', description: 'Turn this off to hide the category card. Click Publish to apply changes.', initialValue: true }),
+    defineField({ name: 'title', title: 'Card title', type: 'string', validation: (rule) => rule.required() }),
+    defineField({ name: 'subtitle', title: 'Short label', type: 'string' }),
+    defineField({ name: 'description', title: 'Card description', type: 'text', rows: 3 }),
+    defineField({ name: 'image', title: 'Card image', type: 'image', options: { hotspot: true }, validation: (rule) => rule.required() }),
+    defineField({ name: 'order', title: 'Display order', type: 'number', initialValue: 100 })
+  ],
+  preview: { select: { title: 'title', subtitle: 'subtitle', media: 'image' } }
+});
+
 const product = defineType({
   name: 'product',
   title: 'Products',
@@ -7,7 +23,8 @@ const product = defineType({
   fields: [
     defineField({ name: 'name', title: 'Product name', type: 'string', description: 'This name appears on the website product cards and detail page.', validation: (rule) => rule.required() }),
     defineField({ name: 'slug', title: 'Page address', type: 'slug', description: 'This controls the product page URL. Keep it unchanged when only correcting the display name.', options: { source: 'name', maxLength: 80 }, validation: (rule) => rule.required() }),
-    defineField({ name: 'category', title: 'Category', type: 'string', options: { list: [{ title: 'Stone-coated steel', value: 'stone' }, { title: 'UPVC', value: 'upvc' }, { title: 'Accessories', value: 'accessories' }] }, validation: (rule) => rule.required() }),
+    defineField({ name: 'category', title: 'Primary category', type: 'string', options: { list: [{ title: 'Stone-Coated Steel', value: 'stone' }, { title: 'UPVC 4-Layer Composites', value: 'upvc' }, { title: 'Rainwater Cutter', value: 'rainwater-cutter' }, { title: 'Accessories / Other', value: 'accessories' }] }, validation: (rule) => rule.required() }),
+    defineField({ name: 'additionalCategories', title: 'Also show under categories', type: 'array', description: 'Use for products such as ridge fittings that belong with more than one roofing type.', of: [{ type: 'string', options: { list: [{ title: 'Stone-Coated Steel', value: 'stone' }, { title: 'UPVC 4-Layer Composites', value: 'upvc' }, { title: 'Rainwater Cutter', value: 'rainwater-cutter' }] } }] }),
     defineField({ name: 'isVisible', title: 'Show on website', type: 'boolean', description: 'Turn this off to hide the product. Click Publish after editing to apply changes.', initialValue: true }),
     defineField({ name: 'tag', title: 'Short label', type: 'string' }),
     defineField({ name: 'subtitle', title: 'Subtitle', type: 'string' }),
@@ -79,4 +96,4 @@ const testimonial = defineType({
   preview: { select: { title: 'customerName', subtitle: 'role', media: 'photo' } }
 });
 
-export const schemaTypes = [product, project, faq, testimonial];
+export const schemaTypes = [productCategory, product, project, faq, testimonial];
