@@ -197,6 +197,7 @@ export const products = [
   {
     id: 'waterproof-accessories',
     category: 'accessories',
+    additionalCategories: ['stone', 'upvc'],
     tag: 'OEM Factory Fittings • Complete Waterproofing',
     name: '12-Piece Waterproof Ridge & Flashing System',
     subtitle: 'Engineered Ridge Caps, Eaves Tiles, Covers & Corner Deflectors',
