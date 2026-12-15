@@ -31,7 +31,10 @@ const client = projectId
 const query = `{
   "categories": *[_type == "productCategory"] | order(order asc) {"id": key, isVisible, title, subtitle, description, "image": image.asset->url, order},
   "products": *[_type == "product" && defined(slug.current)] | order(order asc) {
-    "id": slug.current, isVisible, name, category, additionalCategories, tag, subtitle, badge, overview,
+    "id": slug.current, isVisible, name,
+    "category": coalesce(categoryRef->key, category),
+    "additionalCategories": coalesce(additionalCategoryRefs[]->key, additionalCategories),
+    tag, subtitle, badge, overview,
     "image": image.asset->url, "gallery": gallery[].asset->url, imageFit, imageBackground,
     "specs": specs[]{label, value},
     "colors": colors[]{name, hex, coating, "image": image.asset->url},
