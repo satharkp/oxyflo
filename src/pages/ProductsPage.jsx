@@ -11,7 +11,7 @@ export default function ProductsPage() {
 
   const productBelongsToCategory = (product, categoryId) => {
     if (categoryId === 'rainwater-cutter') {
-      return product.id === 'rainwater-cutter' || product.category === categoryId;
+      return product.category === categoryId;
     }
     return product.category === categoryId
       || (product.id === 'waterproof-accessories' && ['stone', 'upvc'].includes(categoryId));
