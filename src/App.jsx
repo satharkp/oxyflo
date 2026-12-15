@@ -9,6 +9,7 @@ import StudioSetup from './studio/StudioSetup';
 import HomePage from './pages/HomePage';
 import ProductsPage from './pages/ProductsPage';
 import ProductDetailPage from './pages/ProductDetailPage';
+import ProductCategoryPage from './pages/ProductCategoryPage';
 import AboutPage from './pages/AboutPage';
 import TechnologyPage from './pages/TechnologyPage';
 import EstimatorPage from './pages/EstimatorPage';
@@ -26,6 +27,11 @@ function PageContent() {
   }
 
   const renderCurrentPage = () => {
+    // Category pages: /product-categories/:key
+    if (path.startsWith('/product-categories/')) {
+      return <ProductCategoryPage />;
+    }
+
     // Individual product detail page: /products/:id
     if (path.startsWith('/products/')) {
       return <ProductDetailPage />;
