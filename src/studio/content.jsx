@@ -3,20 +3,23 @@ import { createContext, useContext, useEffect, useState } from 'react';
 import { products as localProducts } from '../data/products';
 import { projects as localProjects, projectGallery as localProjectGallery } from '../data/projects';
 import { faqs as localFaqs } from '../data/faqs';
+import { categoryCards as localCategories } from '../data/productCategoryCards';
 
 const localContent = {
   products: localProducts,
   projects: localProjects,
   projectGallery: localProjectGallery,
   faqs: localFaqs,
-  testimonials: []
+  testimonials: [],
+  categories: localCategories
 };
 const emptyContent = {
   products: [],
   projects: [],
   projectGallery: [],
   faqs: [],
-  testimonials: []
+  testimonials: [],
+  categories: []
 };
 const ContentContext = createContext(null);
 const projectId = import.meta.env.VITE_SANITY_PROJECT_ID;
@@ -26,8 +29,9 @@ const client = projectId
   : null;
 
 const query = `{
+  "categories": *[_type == "productCategory"] | order(order asc) {"id": key, isVisible, title, subtitle, description, "image": image.asset->url, order},
   "products": *[_type == "product" && defined(slug.current)] | order(order asc) {
-    "id": slug.current, isVisible, name, category, tag, subtitle, badge, overview,
+    "id": slug.current, isVisible, name, category, additionalCategories, tag, subtitle, badge, overview,
     "image": image.asset->url, "gallery": gallery[].asset->url, imageFit, imageBackground,
     "specs": specs[]{label, value},
     "colors": colors[]{name, hex, coating, "image": image.asset->url},
@@ -68,6 +72,7 @@ export function ManagedContentProvider({ children }) {
           title: item.location ? `${item.title} • ${item.location}` : item.title
         }]));
         const faqEdits = new Map((result.faqs || []).map((item) => [item.q, item]));
+        const categoryEdits = new Map((result.categories || []).map((item) => [item.id, item]));
         const mergeVisible = (localItems, edits, getId) => {
           const merged = localItems.filter((item) => edits.get(getId(item))?.isVisible !== false)
             .map((item) => ({ ...item, ...edits.get(getId(item)) }));
@@ -85,7 +90,8 @@ export function ManagedContentProvider({ children }) {
           projects: mergeVisible(localProjects, projectEdits, (item) => item.id),
           projectGallery: mergeVisible(localProjectGallery.filter((item) => visibleProjectIds.has(item.id)), projectEdits, (item) => item.id),
           faqs: mergeVisible(localFaqs, faqEdits, (item) => item.q),
-          testimonials: (result.testimonials || []).filter((item) => item.isVisible !== false)
+          testimonials: (result.testimonials || []).filter((item) => item.isVisible !== false),
+          categories: mergeVisible(localCategories, categoryEdits, (item) => item.id)
         });
       } catch {
         if (active) setManaged(emptyContent);
