@@ -19,7 +19,7 @@ const emptyContent = {
   projectGallery: [],
   faqs: [],
   testimonials: [],
-  categories: []
+  categories: localCategories
 };
 const ContentContext = createContext(null);
 const projectId = import.meta.env.VITE_SANITY_PROJECT_ID;
