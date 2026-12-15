@@ -41,6 +41,7 @@ const docs = [
 ];
 const existingIds = new Set(await client.fetch('*[_id in $ids]._id', { ids: docs.map((doc) => doc._id) }));
 const assets = new Map();
+const categoryKeys = new Set(categoryCards.map((item) => item.id));
 
 async function uploadImage(url) {
   if (!url) return undefined;
@@ -60,8 +61,19 @@ async function imageField(url) {
 
 for (const doc of docs) {
   if (existingIds.has(doc._id)) {
-    if (doc._type === 'product' && doc.additionalCategories?.length) {
-      await client.patch(doc._id).setIfMissing({ additionalCategories: doc.additionalCategories }).commit();
+    if (doc._type === 'product') {
+      const categoryKey = doc.id === 'rainwater-cutter' ? 'rainwater-cutter' : doc.category;
+      const categoryRefs = {};
+      if (categoryKeys.has(categoryKey)) {
+        categoryRefs.categoryRef = { _type: 'reference', _ref: 'productCategory-' + categoryKey };
+      }
+      const additionalCategoryRefs = (doc.additionalCategories || [])
+        .filter((key) => categoryKeys.has(key))
+        .map((key) => ({ _type: 'reference', _ref: 'productCategory-' + key }));
+      if (additionalCategoryRefs.length) categoryRefs.additionalCategoryRefs = additionalCategoryRefs;
+      if (Object.keys(categoryRefs).length) {
+        await client.patch(doc._id).setIfMissing(categoryRefs).commit();
+      }
     }
     console.log('Kept existing ' + doc._type + ': ' + doc._id);
     continue;
@@ -73,7 +85,14 @@ for (const doc of docs) {
       name: doc.name,
       slug: { _type: 'slug', current: doc.id },
       category: doc.category,
+      ...(categoryKeys.has(doc.id === 'rainwater-cutter' ? 'rainwater-cutter' : doc.category) ? {
+        categoryRef: { _type: 'reference', _ref: 'productCategory-' + (doc.id === 'rainwater-cutter' ? 'rainwater-cutter' : doc.category) }
+      } : {}),
       additionalCategories: doc.additionalCategories,
+      ...(doc.additionalCategories?.length ? {
+        additionalCategoryRefs: doc.additionalCategories.filter((key) => categoryKeys.has(key))
+          .map((key) => ({ _type: 'reference', _ref: 'productCategory-' + key }))
+      } : {}),
       tag: doc.tag,
       subtitle: doc.subtitle,
       badge: doc.badge,
