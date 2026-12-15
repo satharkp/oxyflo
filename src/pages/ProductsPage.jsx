@@ -7,7 +7,7 @@ import { useManagedContent } from '../studio/content.jsx';
 
 export default function ProductsPage() {
   const [activeFilter, setActiveFilter] = useState(null);
-  const { products, categories } = useManagedContent();
+  const { products, categories, isLoading } = useManagedContent();
 
   const productBelongsToCategory = (product, categoryId) => {
     const additionalCategories = product.additionalCategories || [];
@@ -61,7 +61,7 @@ export default function ProductsPage() {
                       {selected ? 'Showing this category' : 'View products'}
                       <ArrowRight size={16} />
                     </span>
-                    <span className="mt-2 block text-xs text-slate-500">{count} {count === 1 ? 'product' : 'products'}</span>
+                    <span className="mt-2 block text-xs text-slate-500">{isLoading ? 'Loading products…' : `${count} ${count === 1 ? 'product' : 'products'}`}</span>
                   </div>
                 </button>
               );
@@ -84,7 +84,9 @@ export default function ProductsPage() {
                 Back to categories
               </button>
             </div>
-            {visibleProducts.length ? (
+            {isLoading ? (
+              <p className="rounded-2xl border border-slate-200 bg-white px-5 py-10 text-center text-sm text-slate-600">Loading products…</p>
+            ) : visibleProducts.length ? (
               <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
                 {visibleProducts.map((item) => <ProductCard item={item} key={item.id} />)}
               </div>
