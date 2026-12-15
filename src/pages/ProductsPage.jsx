@@ -1,51 +1,32 @@
 import { useState, useMemo } from 'react';
-import { productCategories } from '../data/products';
 import { Link } from '../router/Router';
 import { ArrowRight, ShieldCheck } from 'lucide-react';
 import PageHero from '../components/layout/PageHero';
 import ProductCard from '../components/products/ProductCard';
 import { useManagedContent } from '../studio/content.jsx';
 
-const categoryCards = [
-  {
-    id: 'stone',
-    title: 'Stone-Coated Steel',
-    subtitle: 'Auxylite & AuxyShield',
-    description: 'Explore Roman, Bond, Shingle, Tudor, and other stone-coated roofing profiles.',
-    image: '/catalog/roman-blend-red.jpg'
-  },
-  {
-    id: 'upvc',
-    title: 'UPVC 4-Layer Composites',
-    subtitle: 'Spanish Wave & Trapezoidal',
-    description: 'Browse lightweight, weather-resistant UPVC roofing sheets for homes and industry.',
-    image: '/catalog/oxybuild-upvc-spanish-green.webp'
-  },
-  {
-    id: 'rainwater-cutter',
-    title: 'Rainwater Cutter',
-    subtitle: 'Rainwater management',
-    description: 'View the Rainwater Cutter for protecting walls from roof runoff.',
-    image: '/catalog/oxybuild-rainwater-cutter.webp'
-  }
-];
-
 export default function ProductsPage() {
   const [activeFilter, setActiveFilter] = useState(null);
-  const { products } = useManagedContent();
+  const { products, categories } = useManagedContent();
 
-  const visibleProducts = useMemo(() => {
-    if (activeFilter === 'rainwater-cutter') {
-      return products.filter((product) => product.id === 'rainwater-cutter');
+  const productBelongsToCategory = (product, categoryId) => {
+    const additionalCategories = product.additionalCategories || [];
+    if (categoryId === 'rainwater-cutter') {
+      return product.id === 'rainwater-cutter' || product.category === categoryId || additionalCategories.includes(categoryId);
     }
-    return activeFilter
-      ? products.filter((product) => product.category === activeFilter && product.id !== 'waterproof-accessories')
-      : [];
+    return product.category === categoryId
+      || additionalCategories.includes(categoryId)
+      || (product.id === 'waterproof-accessories' && ['stone', 'upvc'].includes(categoryId));
+  };
+  const visibleProducts = useMemo(() => {
+    if (!activeFilter) return [];
+    return products.filter((product) => productBelongsToCategory(product, activeFilter)
+      && !(['stone', 'upvc'].includes(activeFilter) && product.id === 'waterproof-accessories'));
   }, [products, activeFilter]);
+
   const fittingProduct = products.find((product) => product.id === 'waterproof-accessories');
-  const categoryProductCount = (categoryId) => categoryId === 'rainwater-cutter'
-    ? products.filter((product) => product.id === 'rainwater-cutter').length
-    : products.filter((product) => product.category === categoryId && product.id !== 'waterproof-accessories').length;
+  const categoryProductCount = (categoryId) => products.filter((product) => productBelongsToCategory(product, categoryId)
+    && !(['stone', 'upvc'].includes(categoryId) && product.id === 'waterproof-accessories')).length;
 
   return (
     <div className="bg-[#f8fafb] min-h-screen">
@@ -58,7 +39,7 @@ export default function ProductsPage() {
             <h2 className="mt-2 font-heading text-2xl font-bold text-[#0e323a] sm:text-3xl">Choose a product family</h2>
           </div>
           <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-            {categoryCards.map((category) => {
+            {categories.map((category) => {
               const count = categoryProductCount(category.id);
               const selected = activeFilter === category.id;
               return (
@@ -96,7 +77,7 @@ export default function ProductsPage() {
               <div>
                 <p className="text-xs font-bold uppercase tracking-[0.16em] text-[#0785ad]">Selected category</p>
                 <h2 className="mt-1 font-heading text-2xl font-bold text-[#0e323a] sm:text-3xl">
-                  {categoryCards.find((category) => category.id === activeFilter)?.title}
+                  {categories.find((category) => category.id === activeFilter)?.title}
                 </h2>
               </div>
               <button type="button" onClick={() => setActiveFilter(null)} className="min-h-10 rounded-lg border border-slate-300 bg-white px-4 py-2 text-sm font-semibold text-[#0e323a] transition hover:border-[#0785ad] hover:text-[#0785ad]">
