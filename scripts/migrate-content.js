@@ -5,6 +5,7 @@ import { getCliClient } from 'sanity/cli';
 import { products } from '../src/data/products.js';
 import { projects, projectGallery } from '../src/data/projects.js';
 import { faqs } from '../src/data/faqs.js';
+import { categoryCards } from '../src/data/productCategoryCards.js';
 
 const projectId = process.env.VITE_SANITY_PROJECT_ID;
 const dataset = process.env.VITE_SANITY_DATASET || 'production';
@@ -25,6 +26,7 @@ if (!apply) {
   console.log('Products: ' + products.length);
   console.log('Projects: ' + seedProjects.length);
   console.log('FAQs: ' + faqs.length);
+  console.log('Product category cards: ' + categoryCards.length);
   console.log('Real customer testimonials: 0 (none were imported or invented).');
   console.log('To perform the import with your signed-in Sanity account, run: npm run sanity:migrate -- --apply');
   process.exit(0);
@@ -32,6 +34,7 @@ if (!apply) {
 
 const client = getCliClient({ projectId, dataset, apiVersion: '2026-12-11', useCdn: false });
 const docs = [
+  ...categoryCards.map((item) => ({ _id: 'productCategory-' + item.id, _type: 'productCategory', ...item })),
   ...products.map((item) => ({ _id: 'product-' + item.id, _type: 'product', ...item })),
   ...seedProjects.map((item) => ({ _id: 'project-' + item.id, _type: 'project', ...item })),
   ...faqs.map((item, index) => ({ _id: 'faq-' + (index + 1), _type: 'faq', ...item }))
@@ -57,11 +60,14 @@ async function imageField(url) {
 
 for (const doc of docs) {
   if (existingIds.has(doc._id)) {
+    if (doc._type === 'product' && doc.additionalCategories?.length) {
+      await client.patch(doc._id).setIfMissing({ additionalCategories: doc.additionalCategories }).commit();
+    }
     console.log('Kept existing ' + doc._type + ': ' + doc._id);
     continue;
   }
 
-  const record = { _type: doc._type, _id: doc._id, isVisible: true, order: 100 };
+  const record = { _type: doc._type, _id: doc._id, isVisible: true, order: doc.order || 100 };
   if (doc._type === 'product') {
     Object.assign(record, {
       name: doc.name,
@@ -80,6 +86,14 @@ for (const doc of docs) {
         _key: randomUUID(), name: color.name, hex: color.hex, image: await imageField(color.image)
       }))),
       idealFor: doc.idealFor
+    });
+  } else if (doc._type === 'productCategory') {
+    Object.assign(record, {
+      key: doc.id,
+      title: doc.title,
+      subtitle: doc.subtitle,
+      description: doc.description,
+      image: await imageField(doc.image)
     });
   } else if (doc._type === 'project') {
     Object.assign(record, {
