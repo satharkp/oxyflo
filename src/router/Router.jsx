@@ -50,13 +50,14 @@ export function RouterProvider({ children }) {
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
-  // Compute route params if matching /products/:id
+  // Compute route params for product category and product detail pages.
   let params = {};
-  if (currentPath.startsWith('/products/')) {
+  if (currentPath.startsWith('/product-categories/')) {
+    const categoryKey = currentPath.replace('/product-categories/', '').split(/[?#]/)[0];
+    if (categoryKey) params.categoryKey = decodeURIComponent(categoryKey);
+  } else if (currentPath.startsWith('/products/')) {
     const id = currentPath.replace('/products/', '').split(/[?#]/)[0];
-    if (id) {
-      params.id = id;
-    }
+    if (id) params.id = decodeURIComponent(id);
   }
 
   return (
