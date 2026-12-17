@@ -105,7 +105,7 @@ export const products = [
     subtitle: 'Wood-inspired stone-coated profile',
     image: '/catalog/pdf1_img_44.jpg',
     badge: 'Stone-Coated Profile',
-    overview: 'Wooden type is listed by the client as one of its available stone-coated roofing profiles. Contact the team to confirm current finish, colour, and availability.',
+    overview: 'Explore the Wooden profile in the OxyFlo stone-coated steel roofing range. Contact the team to confirm current finish, colour, and availability.',
     specs: [
       ...stoneSheetSpecs,
       ['Profile', 'Wooden type stone-coated roofing sheet']
@@ -221,7 +221,7 @@ export const products = [
 
   {
     id: 'rainwater-cutter',
-    category: 'accessories',
+    category: 'rainwater-cutter',
     tag: 'OxyFlo • Rainwater Management',
     name: 'Rainwater Cutter',
     subtitle: 'Wall-edge rainwater protection and finishing',
@@ -251,7 +251,7 @@ export const products = [
     imageFit: 'contain',
     imageBackground: '#f8f2ed',
     badge: 'Flexible Flow',
-    overview: 'The previous OxyBuild website describes a garden hose pipe designed to keep water flowing when the hose is bent or folded.',
+    overview: 'This kink-resistant garden hose is designed to keep water flowing when the hose is bent or folded.',
     specs: [
       ['Flow', 'Designed to maintain water flow when bent or folded'],
       ['Use', 'Garden and general-purpose watering']

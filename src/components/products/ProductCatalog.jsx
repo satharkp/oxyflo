@@ -9,7 +9,7 @@ export default function ProductCatalog() {
   const { products } = useManagedContent();
 
   const visibleProducts = useMemo(() => {
-    return products.filter((p) => activeFilter === 'all' || p.category === activeFilter);
+    return products.filter((p) => activeFilter === 'all' || p.category === activeFilter || (activeFilter === 'accessories' && p.category === 'rainwater-cutter'));
   }, [products, activeFilter]);
 
   return (

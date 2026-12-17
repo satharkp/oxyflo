@@ -1,3 +1,4 @@
+import Seo from './Seo';
 import { lazy, Suspense } from 'react';
 import { RouterProvider, useRouter } from './router/Router';
 import Navbar from './components/layout/Navbar';
@@ -16,7 +17,7 @@ import EstimatorPage from './pages/EstimatorPage';
 import ProjectsPage from './pages/ProjectsPage';
 import ContactPage from './pages/ContactPage';
 
-const SanityStudio = lazy(() => import('./studio/SanityStudio'));
+const SanityStudio = import.meta.env.SSR ? null : lazy(() => import('./studio/SanityStudio'));
 
 function PageContent() {
   const { path } = useRouter();
@@ -68,10 +69,11 @@ function PageContent() {
   );
 }
 
-export default function App() {
+export default function App({ initialPath, initialContent }) {
   return (
-    <RouterProvider>
-      <ManagedContentProvider>
+    <RouterProvider initialPath={initialPath}>
+      <ManagedContentProvider initialContent={initialContent}>
+        <Seo />
         <PageContent />
       </ManagedContentProvider>
     </RouterProvider>

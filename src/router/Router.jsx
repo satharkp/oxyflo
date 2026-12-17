@@ -6,8 +6,9 @@ const RouterContext = createContext({
   params: {}
 });
 
-export function RouterProvider({ children }) {
+export function RouterProvider({ children, initialPath }) {
   const [currentPath, setCurrentPath] = useState(() => {
+    if (initialPath) return initialPath;
     // Check hash-based path or pathname
     const hash = window.location.hash;
     if (hash && hash.startsWith('#/')) {

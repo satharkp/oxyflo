@@ -1,8 +1,13 @@
 {
+  "cleanUrls": true,
+  "trailingSlash": false,
+  "headers": [
+    { "source": "/studio/:path*", "headers": [{ "key": "X-Robots-Tag", "value": "noindex" }] },
+    { "source": "/shell", "headers": [{ "key": "X-Robots-Tag", "value": "noindex" }] }
+  ],
   "rewrites": [
-    {
-      "source": "/(.*)",
-      "destination": "/index.html"
-    }
+    { "source": "/studio/:path*", "destination": "/shell" },
+    { "source": "/products/:slug", "destination": "/shell" },
+    { "source": "/product-categories/:slug", "destination": "/shell" }
   ]
 }

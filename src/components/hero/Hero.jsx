@@ -89,6 +89,7 @@ export default function Hero() {
 
   return (
     <section className="relative isolate overflow-hidden bg-[#08252c] text-white" aria-label="OxyFlo roofing highlights">
+      <h1 className="sr-only">OxyFlo stone-coated steel and UPVC roofing sheets in Kerala</h1>
       <div
         ref={carouselRef}
         className="hero-carousel flex h-[min(780px,calc(100svh-72px))] min-h-[560px] snap-x snap-mandatory overflow-x-auto overscroll-x-contain sm:min-h-[650px]"
@@ -135,9 +136,9 @@ export default function Hero() {
                   {slide.eyebrow}
                 </div>
 
-                <h1 className="font-heading text-4xl font-bold leading-[1.08] tracking-tight sm:text-5xl md:text-6xl">
+                <h2 className="font-heading text-4xl font-bold leading-[1.08] tracking-tight sm:text-5xl md:text-6xl">
                   {slide.title}
-                </h1>
+                </h2>
                 <p className="mt-6 max-w-xl text-base leading-7 text-white/85 sm:text-lg sm:leading-8">
                   {slide.description}
                 </p>
