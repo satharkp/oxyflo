@@ -1,3 +1,4 @@
+import ResponsiveImage from '../components/ResponsiveImage';
 import { Link } from '../router/Router';
 import { ArrowRight, ShieldCheck } from 'lucide-react';
 import PageHero from '../components/layout/PageHero';
@@ -29,7 +30,7 @@ export default function ProductsPage() {
                   className="group overflow-hidden rounded-2xl border border-slate-200 bg-white text-left shadow-sm transition hover:-translate-y-1 hover:border-[#0785ad]/60 hover:shadow-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0785ad] focus-visible:ring-offset-2"
                 >
                   <div className="aspect-[16/9] overflow-hidden bg-[#f4f8f9]">
-                    <img src={category.image} alt={category.title} loading="lazy" className="h-full w-full object-cover transition duration-500 group-hover:scale-[1.03]" />
+                    <ResponsiveImage src={category.image} alt={category.title} className="h-full w-full object-cover transition duration-500 group-hover:scale-[1.03]" />
                   </div>
                   <div className="p-5 sm:p-6">
                     <p className="text-xs font-bold uppercase tracking-[0.14em] text-[#0785ad]">{category.subtitle}</p>

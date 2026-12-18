@@ -1,3 +1,4 @@
+import ResponsiveImage from '../ResponsiveImage';
 import { ArrowRight, MessageSquareQuote, Play, ShieldCheck } from 'lucide-react';
 import { Link } from '../../router/Router';
 import { useManagedContent } from '../../studio/content.jsx';
@@ -31,7 +32,7 @@ export default function TestimonialsSection() {
                 {item.videoUrl ? (
                   <a href={item.videoUrl} target="_blank" rel="noopener noreferrer" aria-label={'Play testimonial video from ' + item.customerName} className="group relative block aspect-video overflow-hidden bg-[#0e323a]">
                     {item.videoThumbnail || item.image ? (
-                      <img src={item.videoThumbnail || item.image} alt={item.customerName + ' testimonial video thumbnail'} loading="lazy" className="h-full w-full object-cover transition duration-300 group-hover:scale-[1.03]" />
+                      <ResponsiveImage src={item.videoThumbnail || item.image} alt={item.customerName + ' testimonial video thumbnail'} className="h-full w-full object-cover transition duration-300 group-hover:scale-[1.03]" />
                     ) : (
                       <div className="flex h-full items-center justify-center bg-gradient-to-br from-[#0e323a] to-[#0785ad] text-sm font-semibold text-white">Watch customer video</div>
                     )}
@@ -40,7 +41,7 @@ export default function TestimonialsSection() {
                     </span>
                   </a>
                 ) : item.videoThumbnail || item.image ? (
-                  <img src={item.videoThumbnail || item.image} alt={item.customerName + ' testimonial'} loading="lazy" className="aspect-video w-full object-cover" />
+                  <ResponsiveImage src={item.videoThumbnail || item.image} alt={item.customerName + ' testimonial'} className="aspect-video w-full object-cover" />
                 ) : null}
                 <div className="p-6 sm:p-7">
                   <MessageSquareQuote size={25} className="mb-4 text-[#0785ad]" aria-hidden="true" />
@@ -54,7 +55,7 @@ export default function TestimonialsSection() {
             ))}
           </div>
         ) : <div className="relative min-h-[300px] overflow-hidden rounded-3xl bg-[#0e323a] sm:min-h-[360px] lg:col-span-7">
-          <img src="/catalog/pdf1_img_44.jpg" alt="Stone-coated roofing on a completed home in Kerala" loading="lazy" className="absolute inset-0 h-full w-full object-cover opacity-75" />
+          <ResponsiveImage src="/catalog/pdf1_img_44.jpg" alt="Stone-coated roofing on a completed home in Kerala" className="absolute inset-0 h-full w-full object-cover opacity-75" />
           <div className="absolute inset-0 bg-gradient-to-t from-[#06171b]/90 via-[#06171b]/20 to-transparent" />
           <div className="absolute inset-x-0 bottom-0 p-6 text-white sm:p-8">
             <MessageSquareQuote size={26} className="mb-3 text-cyan-300" aria-hidden="true" />

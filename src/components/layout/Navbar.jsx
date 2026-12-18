@@ -1,3 +1,4 @@
+import logo from '../../assets/oxyflo-logo.webp';
 import { useState } from 'react';
 import { ArrowRight, Calculator, Menu, Phone, X } from 'lucide-react';
 import { navLinks, companyContact } from '../../data/constants';
@@ -26,7 +27,7 @@ export default function Navbar() {
       <header className="sticky top-0 z-40 border-b border-slate-200/90 bg-white/95 shadow-[0_3px_18px_rgba(8,37,44,0.05)] backdrop-blur-lg">
         <div className="mx-auto flex h-[72px] max-w-[1380px] items-center justify-between gap-4 px-4 sm:px-8">
           <Link href="/" onClick={closeMenu} className="shrink-0 rounded-md">
-            <img src="/oxyflo-logo.png" alt="OxyFlo — Flow With Stronger Bonds" className="h-10 w-auto object-contain sm:h-11" />
+            <img src={logo} width="384" height="120" alt="OxyFlo — Flow With Stronger Bonds" className="h-10 w-auto object-contain sm:h-11" />
           </Link>
 
           <nav aria-label="Main navigation" className="hidden items-center gap-1 xl:flex">

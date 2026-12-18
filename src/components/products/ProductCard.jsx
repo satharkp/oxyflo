@@ -1,3 +1,4 @@
+import ResponsiveImage from '../ResponsiveImage';
 import { useState } from 'react';
 import { ArrowUpRight } from 'lucide-react';
 import { Link } from '../../router/Router';
@@ -8,7 +9,7 @@ export default function ProductCard({ item }) {
   return (
     <article className="group flex h-full flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-[0_4px_18px_rgba(8,37,44,0.04)] transition duration-300 hover:-translate-y-1 hover:border-cyan-700/40 hover:shadow-[0_16px_36px_rgba(8,37,44,0.12)]">
       <Link href={`/products/${item.id}`} className="relative block aspect-[16/10] overflow-hidden bg-[#e8f0f2] sm:aspect-[4/3]" style={{ backgroundColor: item.imageBackground || '#e8f0f2' }}>
-        <img src={item.image} alt={item.name} loading="lazy" className={`h-full w-full ${item.imageFit === 'contain' ? 'object-contain p-6' : 'object-cover transition duration-500 group-hover:scale-[1.04]'}`} />
+        <ResponsiveImage contain={item.imageFit === 'contain'} src={item.image} alt={item.name} className={`h-full w-full ${item.imageFit === 'contain' ? 'object-contain p-6' : 'object-cover transition duration-500 group-hover:scale-[1.04]'}`} />
         <span className="absolute left-4 top-4 rounded-full bg-white/95 px-3 py-1.5 text-[13px] font-bold text-[#0e323a] shadow-sm backdrop-blur">{item.badge}</span>
       </Link>
       <div className="flex min-w-0 flex-1 flex-col p-3.5 sm:p-5">

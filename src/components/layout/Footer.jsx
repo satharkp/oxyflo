@@ -1,3 +1,4 @@
+import logo from '../../assets/oxyflo-logo.webp';
 import { policies } from '../../data/policies';
 import { Instagram, MapPin, Mail, Phone, ArrowRight } from 'lucide-react';
 import { companyContact } from '../../data/constants';
@@ -24,7 +25,7 @@ export default function Footer() {
         <div className="grid gap-10 border-b border-white/10 pb-10 sm:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1fr_1.2fr] lg:gap-12">
           <div>
             <Link href="/" className="inline-block rounded-md">
-              <img src="/oxyflo-logo-white.png" alt="OxyFlo" className="h-10 w-auto object-contain" />
+              <img src={logo} width="384" height="120" loading="lazy" alt="OxyFlo" className="h-10 w-auto object-contain" />
             </Link>
             <p className="mt-4 max-w-sm text-sm leading-6 text-slate-300">
               Roofing systems by Hadhi Aqua Lines, based in Palakkad, Kerala.

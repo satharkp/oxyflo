@@ -1,3 +1,4 @@
+import ResponsiveImage from '../components/ResponsiveImage';
 import { useEffect, useRef, useState } from 'react';
 import { useRouter, Link } from '../router/Router';
 import { useManagedContent } from '../studio/content.jsx';
@@ -97,8 +98,8 @@ export default function ProductDetailPage() {
                   touchStartX.current = null;
                 } : undefined}
               >
-                <img
-                  src={activeImage}
+                <ResponsiveImage
+                  main contain={product.imageFit === 'contain'} src={activeImage}
                   alt={selectedColor ? `${selectedColor.name} ${product.name}` : product.name}
                   className={`h-full w-full ${product.imageFit === 'contain' ? 'object-contain p-4' : 'object-cover transition-transform duration-500 hover:scale-102'}`}
                 />
@@ -309,8 +310,8 @@ export default function ProductDetailPage() {
                 className="group rounded-2xl border border-slate-200 bg-white p-4 shadow-xs transition hover:shadow-lg hover:border-[#0995c2] flex flex-col"
               >
                 <div className="h-44 w-full overflow-hidden rounded-xl bg-slate-100 mb-4">
-                  <img
-                    src={rel.image}
+                  <ResponsiveImage
+                    sizes="(min-width: 1380px) 390px, (min-width: 768px) 31vw, 90vw" src={rel.image}
                     alt={rel.name}
                     className="h-full w-full object-cover transition duration-500 group-hover:scale-105"
                   />

@@ -1,5 +1,5 @@
-import { createClient } from '@sanity/client';
-import { createContext, useContext, useEffect, useState } from 'react';
+import { useRouter } from '../router/Router';
+import { createContext, useContext, useEffect, useRef, useState } from 'react';
 import { products as localProducts } from '../data/products';
 import { projects as localProjects, projectGallery as localProjectGallery } from '../data/projects';
 import { faqs as localFaqs } from '../data/faqs';
@@ -19,18 +19,14 @@ const emptyContent = {
   projectGallery: [],
   faqs: [],
   testimonials: [],
-  categories: localCategories
+  categories: []
 };
 const ContentContext = createContext(null);
 const projectId = import.meta.env.VITE_SANITY_PROJECT_ID;
 const dataset = import.meta.env.VITE_SANITY_DATASET || 'production';
-const client = projectId
-  ? createClient({ projectId, dataset, apiVersion: '2026-12-11', useCdn: false, perspective: 'published' })
-  : null;
-
-const query = `{
-  "categories": *[_type == "productCategory"] | order(order asc) {"id": key, isVisible, title, subtitle, description, "image": image.asset->url, order},
-  "products": *[_type == "product" && defined(slug.current)] | order(order asc) {
+const queries = {
+  categories: `*[_type == "productCategory"] | order(order asc) {"id": key, isVisible, title, subtitle, description, "image": image.asset->url, order}`,
+  products: `*[_type == "product" && defined(slug.current)] | order(order asc) {
     "documentId": _id, "id": slug.current, isVisible, name,
     "category": coalesce(categoryRef->key, category),
     "additionalCategories": coalesce(additionalCategoryRefs[]->key, additionalCategories),
@@ -39,20 +35,54 @@ const query = `{
     "specs": specs[]{label, value},
     "colors": colors[]{name, hex, coating, "image": image.asset->url},
     idealFor
-  },
-  "projects": *[_type == "project" && defined(slug.current)] | order(order asc) {
+  }`,
+  projects: `*[_type == "project" && defined(slug.current)] | order(order asc) {
     "id": slug.current, isVisible, title, location, system, "image": image.asset->url, badge, metric, description
-  },
-  "faqs": *[_type == "faq"] | order(order asc) {"q": question, "a": answer, isVisible},
-  "testimonials": *[_type == "testimonial"] | order(order asc) {
+  }`,
+  faqs: `*[_type == "faq"] | order(order asc) {"q": question, "a": answer, isVisible}`,
+  testimonials: `*[_type == "testimonial"] | order(order asc) {
     quote, customerName, role, videoUrl, "videoThumbnail": videoThumbnail.asset->url,
     "image": photo.asset->url, isVisible
-  }
-}`;
+  }`,
+};
 
-export async function loadContent() {
-  if (!client) return localContent;
-  const result = await client.fetch(query);
+// Both project views use the same Sanity documents but different local ordering.
+const home = ['products', 'projects', 'faqs', 'testimonials'];
+const catalogue = ['products', 'categories'];
+const projects = ['projectGallery'];
+const contact = ['faqs'];
+const none = [];
+
+export function collectionsFor(path) {
+  if (path === '/') return home;
+  if (path === '/projects') return projects;
+  if (path === '/contact') return contact;
+  if (path === '/products' || path.startsWith('/products/') || path.startsWith('/product-categories/')) return catalogue;
+  return none;
+}
+
+export function selectContent(content, keys) {
+  return Object.fromEntries(keys.map(key => [key, content[key]]));
+}
+
+async function fetchPublished(keys, signal) {
+  const fields = new Set(keys.map(key => key === 'projectGallery' ? 'projects' : key));
+  const query = '{' + [...fields].map(key => `"${key}": ${queries[key]}`).join(',') + '}';
+  const apiVersion = '2026-12-11';
+  if (import.meta.env.SSR) {
+    const { createClient } = await import('@sanity/client');
+    return createClient({ projectId, dataset, apiVersion, useCdn: false, perspective: 'published' }).fetch(query);
+  }
+  // Only public, published data is needed in the browser. Keep the SDK in Studio.
+  const params = new URLSearchParams({ query, perspective: 'published' });
+  const response = await fetch(`https://${projectId}.api.sanity.io/v${apiVersion}/data/query/${dataset}?${params}`, { signal });
+  if (!response.ok) throw new Error(`Catalogue request failed (${response.status})`);
+  return (await response.json()).result;
+}
+
+export async function loadContent(keys = Object.keys(localContent), signal) {
+  if (!projectId) return localContent;
+  const result = await fetchPublished(keys, signal);
   const productEdits = new Map((result.products || []).map((item) => {
     const stableId = item.documentId?.startsWith('product-')
       ? item.documentId.slice('product-'.length)
@@ -96,43 +126,68 @@ export async function loadContent() {
 }
 
 export function ManagedContentProvider({ children, initialContent }) {
-  const [managed, setManaged] = useState(initialContent ?? (client ? emptyContent : localContent));
-  const [isLoading, setIsLoading] = useState(Boolean(client && !initialContent));
+  const { path } = useRouter();
+  const keys = collectionsFor(path);
+  const [managed, setManaged] = useState(projectId ? initialContent || {} : localContent);
+  const [failed, setFailed] = useState(null);
+  const lastRequest = useRef(new Map());
+  const missing = keys.some(key => !managed[key]);
 
   useEffect(() => {
-    if (!client) return undefined;
-    let active = true;
-    let requestPending = false;
-
-    const refreshContent = async () => {
-      if (requestPending) return;
-      requestPending = true;
+    if (!projectId || !keys.length) return;
+    const controller = new AbortController();
+    const { signal } = controller;
+    let pending = false;
+    let backupRequest;
+    function fillMissing() {
+      if (!missing || signal.aborted) return;
+      // If a new route needs data during a slow request, show the build snapshot
+      // until live results arrive. Never overwrite a newer response.
+      backupRequest ??= fetch('/catalogue.json', { signal })
+        .then(response => {
+          if (!response.ok) throw new Error('Snapshot unavailable');
+          return response.json();
+        })
+        .then(backup => {
+          if (!signal.aborted) setManaged(previous => ({ ...backup, ...previous }));
+        })
+        .catch(() => { if (!signal.aborted) setFailed(keys); });
+      return backupRequest;
+    }
+    async function refresh() {
+      // Focus and visibility events frequently arrive together.
+      if (pending || Date.now() - (lastRequest.current.get(keys) || 0) < 5000) return;
+      pending = true;
+      const timer = missing ? setTimeout(fillMissing, 1500) : undefined;
       try {
-        const next = await loadContent();
-        if (active) setManaged(next);
+        const next = await loadContent(keys, signal);
+        if (signal.aborted) return;
+        lastRequest.current.set(keys, Date.now());
+        setManaged(previous => ({ ...previous, ...selectContent(next, keys) }));
+        setFailed(null);
       } catch {
-        // Keep the last successful snapshot available during an outage.
+        if (signal.aborted) return;
+        await fillMissing();
       } finally {
-        requestPending = false;
-        if (active) setIsLoading(false);
+        clearTimeout(timer);
+        pending = false;
       }
+    }
+    const onVisible = () => {
+      if (document.visibilityState === 'visible') refresh();
     };
-
-    const refreshWhenVisible = () => {
-      if (document.visibilityState === 'visible') refreshContent();
-    };
-
-    refreshContent();
-    window.addEventListener('focus', refreshContent);
-    document.addEventListener('visibilitychange', refreshWhenVisible);
+    refresh();
+    window.addEventListener('focus', onVisible);
+    document.addEventListener('visibilitychange', onVisible);
     return () => {
-      active = false;
-      window.removeEventListener('focus', refreshContent);
-      document.removeEventListener('visibilitychange', refreshWhenVisible);
+      controller.abort();
+      window.removeEventListener('focus', onVisible);
+      document.removeEventListener('visibilitychange', onVisible);
     };
-  }, []);
+  }, [keys]);
 
-  return <ContentContext.Provider value={{ ...managed, isLoading }}>{children}</ContentContext.Provider>;
+  const isLoading = failed !== keys && missing;
+  return <ContentContext.Provider value={{ ...emptyContent, ...managed, isLoading }}>{children}</ContentContext.Provider>;
 }
 
 export function useManagedContent() {

@@ -1,3 +1,4 @@
+import { RoofingDetail } from '../components/ResponsiveImage';
 import { ArrowRight, Layers3, MapPin, Shield, Factory, ClipboardCheck, LifeBuoy, Home, Building2, Warehouse } from 'lucide-react';
 import { Link } from '../router/Router';
 import { companyContact } from '../data/constants';
@@ -26,7 +27,7 @@ export default function AboutPage() {
             <Link href="/contact" className="mt-7 inline-flex min-h-11 items-center gap-2 rounded-xl bg-[#0e323a] px-5 text-sm font-semibold text-white transition hover:bg-[#17444d]">Talk to our team <ArrowRight size={15} /></Link>
           </div>
           <div className="relative overflow-hidden rounded-2xl border border-slate-200 bg-slate-100 shadow-sm">
-            <img src="/catalog/oxybuild-roofing-about.webp" alt="Close view of a stone-coated roof profile" loading="lazy" className="aspect-[4/3] w-full object-cover" />
+            <RoofingDetail alt="Close view of a stone-coated roof profile" className="aspect-[4/3] w-full object-cover" />
             <div className="absolute bottom-4 left-4 inline-flex items-center gap-2 rounded-lg bg-white/95 px-3 py-2 text-xs font-semibold text-[#0e323a] shadow-sm"><MapPin size={14} className="text-[#0785ad]" />Palakkad, Kerala</div>
           </div>
         </div>

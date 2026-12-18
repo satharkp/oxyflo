@@ -1,3 +1,4 @@
+import ResponsiveImage from '../components/ResponsiveImage';
 import ResourceDownloads from '../components/resources/ResourceDownloads';
 import { Link } from '../router/Router';
 import { MapPin, ShieldCheck, Download, Sparkles } from 'lucide-react';
@@ -34,7 +35,7 @@ export default function ProjectsPage() {
                 className="group relative overflow-hidden rounded-3xl border border-slate-200 bg-white shadow-xs hover:shadow-xl transition-all duration-300 hover:-translate-y-1"
               >
                 <div className="aspect-[4/3] w-full overflow-hidden bg-slate-100">
-                  <img
+                  <ResponsiveImage
                     src={photo.image || photo.src}
                     alt={photo.title}
                     className="h-full w-full object-cover transition duration-700 group-hover:scale-105"

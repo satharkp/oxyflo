@@ -1,3 +1,4 @@
+import { RoofingDetail } from '../ResponsiveImage';
 import { ArrowRight, Check, MapPin } from 'lucide-react';
 import { Link } from '../../router/Router';
 import { companyContact } from '../../data/constants';
@@ -9,7 +10,7 @@ export default function AboutSection() {
     <section className="bg-white py-16 sm:py-20" id="about">
       <div className="mx-auto grid max-w-[1380px] items-center gap-10 px-5 sm:px-8 lg:grid-cols-2 lg:gap-16">
         <div className="relative overflow-hidden rounded-2xl bg-slate-100">
-          <img src="/catalog/oxybuild-roofing-about.webp" alt="Stone-coated roofing detail shown on the earlier OxyFlo website" loading="lazy" className="aspect-[4/3] w-full object-cover" />
+          <RoofingDetail alt="Stone-coated roofing detail shown on the earlier OxyFlo website" className="aspect-[4/3] w-full object-cover" />
           <span className="absolute bottom-4 left-4 rounded-lg bg-white/95 px-3 py-2 text-xs font-semibold text-[#0e323a] shadow-sm">Hadhi Aqua Lines · Palakkad, Kerala</span>
         </div>
         <div>

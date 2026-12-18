@@ -1,3 +1,6 @@
+import roof45 from '../../assets/roof-45.avif';
+import roof42 from '../../assets/roof-42.avif';
+import roof39 from '../../assets/roof-39.avif';
 import { useEffect, useRef, useState } from 'react';
 import { ArrowRight, Check } from 'lucide-react';
 import { Link } from '../../router/Router';
@@ -5,6 +8,7 @@ import { Link } from '../../router/Router';
 const slides = [
   {
     image: '/catalog/pdf1_img_45.jpg',
+    avif: roof45,
     imageAlt: 'A completed home with a terracotta stone-coated roof',
     eyebrow: 'Stone-coated steel roofing',
     title: 'A roof that feels like home.',
@@ -16,6 +20,7 @@ const slides = [
   },
   {
     image: '/catalog/pdf1_img_42.jpg',
+    avif: roof42,
     imageAlt: 'A Kerala home with a multi-pitch roof',
     eyebrow: 'UPVC roofing sheets',
     title: 'Find the profile that fits your project.',
@@ -27,6 +32,7 @@ const slides = [
   },
   {
     image: '/catalog/pdf1_img_39.jpg',
+    avif: roof39,
     imageAlt: 'A completed home with a dark stone-coated roof',
     eyebrow: 'Plan your roofing project',
     title: 'Start with the right guidance.',
@@ -119,13 +125,16 @@ export default function Hero() {
             aria-hidden={index !== activeSlide}
             inert={index !== activeSlide}
           >
-            <img
-              src={slide.image}
-              alt={slide.imageAlt}
-              className="absolute inset-0 -z-20 h-full w-full object-cover object-center"
-              fetchPriority={index === 0 ? 'high' : undefined}
-              loading={index === 0 ? 'eager' : 'lazy'}
-            />
+            <picture>
+              <source type="image/avif" srcSet={slide.avif} />
+              <img
+                src={slide.image}
+                alt={slide.imageAlt}
+                className="absolute inset-0 -z-20 h-full w-full object-cover object-center"
+                fetchPriority={index === 0 ? 'high' : undefined}
+                loading={index === 0 ? 'eager' : 'lazy'}
+              />
+            </picture>
             <div className="absolute inset-0 -z-10 bg-gradient-to-r from-[#061a1f]/95 via-[#061a1f]/75 to-[#061a1f]/20" />
             <div className="absolute inset-0 -z-10 bg-gradient-to-t from-[#061a1f]/65 via-transparent to-[#061a1f]/10" />
 
