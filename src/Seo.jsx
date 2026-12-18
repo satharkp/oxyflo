@@ -1,9 +1,11 @@
+import { policies } from './data/policies';
 import { useManagedContent } from './studio/content';
 import { useRouter } from './router/Router';
 import { companyContact as contact } from './data/constants';
 
 export const origin = 'https://www.oxyflo.in';
 export const pages = {
+  ...Object.fromEntries(Object.entries(policies).map(([path, page]) => [path, [page.title, page.description]])),
   '/': ['Stone-Coated Steel & UPVC Roofing Sheets in Kerala', 'Compare OxyFlo roofing sheets for homes and industrial buildings in Kerala. Browse installed roofs, estimate materials and request a quote from Palakkad.'],
   '/products': ['Roofing Sheets, Profiles & Accessories', 'Browse OxyFlo stone-coated steel tiles, four-layer UPVC roofing sheets, ridge fittings and rainwater products. Compare profiles and specifications.'],
   '/technology': ['Stone-Coated Steel vs UPVC Roofing', 'See how the layers of OxyFlo steel and UPVC roofing sheets fit together. Compare materials and choose a roof for your building.'],

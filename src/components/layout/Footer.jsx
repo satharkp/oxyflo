@@ -1,3 +1,4 @@
+import { policies } from '../../data/policies';
 import { Instagram, MapPin, Mail, Phone, ArrowRight } from 'lucide-react';
 import { companyContact } from '../../data/constants';
 import { Link } from '../../router/Router';
@@ -60,7 +61,11 @@ export default function Footer() {
         </div>
         <div className="flex flex-col gap-3 pt-5 text-xs text-slate-400 sm:flex-row sm:items-center sm:justify-between">
           <span>© {new Date().getFullYear()} OXYFLO® · Hadhi Aqua Lines</span>
-          <span>Flow With Stronger Bonds</span>
+          <nav aria-label="Policies" className="flex flex-wrap gap-x-5 gap-y-3 text-slate-300">
+            {Object.entries(policies).map(([href, page]) => (
+              <Link key={href} href={href} className="hover:text-cyan-200">{page.title}</Link>
+            ))}
+          </nav>
         </div>
       </div>
     </footer>

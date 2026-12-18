@@ -194,6 +194,7 @@ export default function ProductDetailPage() {
                 </h4>
                 <p className="text-xs text-slate-300 mt-1 leading-relaxed">
                   {warrantyInfo || 'Warranty terms vary by product. Contact Hadhi Aqua Lines to confirm the applicable cover and installation conditions.'}
+                  {' '}<Link href="/warranty-policy" className="text-cyan-200 underline">View Warranty Policy</Link>
                 </p>
               </div>
             </div>

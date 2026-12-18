@@ -1,3 +1,5 @@
+import { policies } from './data/policies';
+import PolicyPage from './pages/PolicyPage';
 import Seo from './Seo';
 import { lazy, Suspense } from 'react';
 import { RouterProvider, useRouter } from './router/Router';
@@ -28,6 +30,8 @@ function PageContent() {
   }
 
   const renderCurrentPage = () => {
+    if (Object.hasOwn(policies, path)) return <PolicyPage policy={policies[path]} />;
+
     // Category pages: /product-categories/:key
     if (path.startsWith('/product-categories/')) {
       return <ProductCategoryPage />;

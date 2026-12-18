@@ -255,6 +255,11 @@ export default function ContactSection() {
                   </label>
                 </div>
 
+                <p className="mt-4 text-xs leading-5 text-slate-600">
+                  Continuing shares your details with WhatsApp to prepare a draft. Review it and press Send to reach OxyFlo.{' '}
+                  <a className="font-semibold text-[#076987] underline" href="/privacy-policy" target="_blank" rel="noopener noreferrer">Privacy Policy</a>
+                  {' · '}<a className="font-semibold text-[#076987] underline" href="/terms-and-conditions" target="_blank" rel="noopener noreferrer">Terms &amp; Conditions</a>
+                </p>
                 <button
                   type="submit"
                   className="mt-4 flex min-h-12 w-full items-center justify-center gap-2 rounded-xl py-3.5 text-center text-sm font-semibold text-white shadow-sm transition hover:bg-[#087b9e]"

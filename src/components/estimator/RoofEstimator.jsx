@@ -227,7 +227,8 @@ export default function RoofEstimator() {
                 className="mt-6 rounded-xl border border-white/15 p-4 text-xs leading-5 text-slate-300"
                 style={{ backgroundColor: 'rgba(255, 255, 255, 0.08)' }}
               >
-                <span className="font-semibold text-cyan-200">Planning note:</span> This result is an early estimate. Confirm sheet quantities, support spacing, and installation requirements with the OxyFlo team.
+                <span className="font-semibold text-cyan-200">Planning note:</span> This result is an early estimate. Confirm sheet quantities, support spacing, and installation requirements with the OxyFlo team.{' '}
+                <a href="/disclaimer" target="_blank" rel="noopener noreferrer" className="text-cyan-200 underline">Read the estimator disclaimer</a>
               </div>
             </div>
 
