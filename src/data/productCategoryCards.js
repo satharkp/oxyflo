@@ -1,5 +1,6 @@
 export const categoryCards = [
   {
+    documentId: 'productCategory-stone',
     id: 'stone',
     title: 'Stone-Coated Steel',
     subtitle: 'Auxylite & AuxyShield',
@@ -8,6 +9,7 @@ export const categoryCards = [
     order: 10
   },
   {
+    documentId: 'productCategory-upvc',
     id: 'upvc',
     title: 'UPVC 4-Layer Composites',
     subtitle: 'Spanish Wave & Trapezoidal',
@@ -16,10 +18,12 @@ export const categoryCards = [
     order: 20
   },
   {
-    id: 'rainwater-cutter',
-    title: 'Rainwater Cutter',
+    // Sanity keeps this document ID when the public category key changes.
+    documentId: 'productCategory-rainwater-cutter',
+    id: 'rainwater-gutter',
+    title: 'Rainwater gutter',
     subtitle: 'Rainwater management',
-    description: 'View the Rainwater Cutter for protecting walls from roof runoff.',
+    description: 'Explore OxyFlo rainwater cutters that direct roof runoff away from walls. Find kink-resistant hoses for watering your garden.',
     image: '/catalog/oxybuild-rainwater-cutter.webp',
     order: 30
   }

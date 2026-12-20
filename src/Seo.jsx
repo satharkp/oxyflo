@@ -32,7 +32,7 @@ export default function Seo() {
   const categoryNames = {
     stone: 'Stone-Coated Steel Roofing Profiles',
     upvc: '4-Layer UPVC Roofing Sheets',
-    'rainwater-cutter': 'Rainwater Cutters & Water Management'
+    'rainwater-gutter': 'Rainwater Gutters & Garden Hoses'
   };
   const [name, copy] = pages[path] || (product
     ? [product.name, product.overview || product.subtitle]

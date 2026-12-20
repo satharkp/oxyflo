@@ -25,7 +25,7 @@ const ContentContext = createContext(null);
 const projectId = import.meta.env.VITE_SANITY_PROJECT_ID;
 const dataset = import.meta.env.VITE_SANITY_DATASET || 'production';
 const queries = {
-  categories: `*[_type == "productCategory"] | order(order asc) {"id": key, isVisible, title, subtitle, description, "image": image.asset->url, order}`,
+  categories: `*[_type == "productCategory"] | order(order asc) {"documentId": _id, "id": key, isVisible, title, subtitle, description, "image": image.asset->url, order}`,
   products: `*[_type == "product" && defined(slug.current)] | order(order asc) {
     "documentId": _id, "id": slug.current, isVisible, name,
     "category": coalesce(categoryRef->key, category),
@@ -102,7 +102,15 @@ export async function loadContent(keys = Object.keys(localContent), signal) {
     title: item.location ? `${item.title} • ${item.location}` : item.title
   }]));
   const faqEdits = new Map((result.faqs || []).map((item) => [item.q, item]));
-  const categoryEdits = new Map((result.categories || []).map((item) => [item.id, item]));
+  // A Studio rename changes the public key, not the identity of the seeded card.
+  const categoryEdits = new Map((result.categories || []).map((item) => {
+    const seed = localCategories.find(card => card.documentId === item.documentId);
+    // Retire the original one-product copy while preserving subsequent Studio edits.
+    if (seed?.id === 'rainwater-gutter' && item.description === 'View the Rainwater Cutter for protecting walls from roof runoff.') {
+      return [seed.id, { ...item, description: seed.description }];
+    }
+    return [seed?.id ?? item.id, item];
+  }));
   const mergeVisible = (localItems, edits, getId) => {
     const merged = localItems.filter((item) => edits.get(getId(item))?.isVisible !== false)
       .map((item) => ({ ...item, ...edits.get(getId(item)) }));

@@ -221,7 +221,7 @@ export const products = [
 
   {
     id: 'rainwater-cutter',
-    category: 'rainwater-cutter',
+    category: 'rainwater-gutter',
     tag: 'OxyFlo • Rainwater Management',
     name: 'Rainwater Cutter',
     subtitle: 'Wall-edge rainwater protection and finishing',
@@ -242,7 +242,7 @@ export const products = [
   },
   {
     id: 'garden-hose-pipe',
-    category: 'accessories',
+    category: 'rainwater-gutter',
     tag: 'OxyFlo • Garden Hose',
     name: 'Kink-Resistant Garden Hose Pipe',
     subtitle: 'Designed to keep water moving when bent or folded',

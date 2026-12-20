@@ -34,14 +34,25 @@ if (!apply) {
 
 const client = getCliClient({ projectId, dataset, apiVersion: '2026-12-11', useCdn: false });
 const docs = [
-  ...categoryCards.map((item) => ({ _id: 'productCategory-' + item.id, _type: 'productCategory', ...item })),
+  ...categoryCards.map((item) => ({ _id: item.documentId, _type: 'productCategory', ...item })),
   ...products.map((item) => ({ _id: 'product-' + item.id, _type: 'product', ...item })),
   ...seedProjects.map((item) => ({ _id: 'project-' + item.id, _type: 'project', ...item })),
   ...faqs.map((item, index) => ({ _id: 'faq-' + (index + 1), _type: 'faq', ...item }))
 ];
 const existingIds = new Set(await client.fetch('*[_id in $ids]._id', { ids: docs.map((doc) => doc._id) }));
 const assets = new Map();
-const categoryKeys = new Set(categoryCards.map((item) => item.id));
+const categoryIds = new Map(categoryCards.map(item => [item.id, item.documentId]));
+
+function categoryReferences(product) {
+  const refs = {};
+  const primaryId = categoryIds.get(product.category);
+  if (primaryId) refs.categoryRef = { _type: 'reference', _ref: primaryId };
+  const additional = (product.additionalCategories || [])
+    .filter(key => categoryIds.has(key))
+    .map(key => ({ _type: 'reference', _ref: categoryIds.get(key) }));
+  if (additional.length) refs.additionalCategoryRefs = additional;
+  return refs;
+}
 
 async function uploadImage(url) {
   if (!url) return undefined;
@@ -62,15 +73,7 @@ async function imageField(url) {
 for (const doc of docs) {
   if (existingIds.has(doc._id)) {
     if (doc._type === 'product') {
-      const categoryKey = doc.id === 'rainwater-cutter' ? 'rainwater-cutter' : doc.category;
-      const categoryRefs = {};
-      if (categoryKeys.has(categoryKey)) {
-        categoryRefs.categoryRef = { _type: 'reference', _ref: 'productCategory-' + categoryKey };
-      }
-      const additionalCategoryRefs = (doc.additionalCategories || [])
-        .filter((key) => categoryKeys.has(key))
-        .map((key) => ({ _type: 'reference', _ref: 'productCategory-' + key }));
-      if (additionalCategoryRefs.length) categoryRefs.additionalCategoryRefs = additionalCategoryRefs;
+      const categoryRefs = categoryReferences(doc);
       if (Object.keys(categoryRefs).length) {
         await client.patch(doc._id).setIfMissing(categoryRefs).commit();
       }
@@ -85,14 +88,8 @@ for (const doc of docs) {
       name: doc.name,
       slug: { _type: 'slug', current: doc.id },
       category: doc.category,
-      ...(categoryKeys.has(doc.id === 'rainwater-cutter' ? 'rainwater-cutter' : doc.category) ? {
-        categoryRef: { _type: 'reference', _ref: 'productCategory-' + (doc.id === 'rainwater-cutter' ? 'rainwater-cutter' : doc.category) }
-      } : {}),
       additionalCategories: doc.additionalCategories,
-      ...(doc.additionalCategories?.length ? {
-        additionalCategoryRefs: doc.additionalCategories.filter((key) => categoryKeys.has(key))
-          .map((key) => ({ _type: 'reference', _ref: 'productCategory-' + key }))
-      } : {}),
+      ...categoryReferences(doc),
       tag: doc.tag,
       subtitle: doc.subtitle,
       badge: doc.badge,
