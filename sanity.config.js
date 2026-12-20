@@ -1,5 +1,6 @@
 import { defineConfig } from 'sanity';
 import { structureTool } from 'sanity/structure';
+import { contentStructure } from './src/studio/collections.js';
 import { schemaTypes } from './src/studio/schemaTypes.js';
 
 export default defineConfig({
@@ -10,6 +11,6 @@ export default defineConfig({
   projectId: import.meta.env?.VITE_SANITY_PROJECT_ID || 'hsq2bjw9',
   dataset: import.meta.env?.VITE_SANITY_DATASET || 'production',
   basePath: '/studio',
-  plugins: [structureTool()],
+  plugins: [structureTool({ title: 'Content', structure: contentStructure })],
   schema: { types: schemaTypes }
 });

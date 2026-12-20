@@ -1,8 +1,18 @@
 import { defineType, defineField } from 'sanity';
 
+function contentPreview(fields) {
+  return {
+    select: { ...fields, isVisible: 'isVisible' },
+    prepare({ title, subtitle, media, isVisible }) {
+      const status = isVisible === false ? 'Hidden from website' : '';
+      return { title, media, subtitle: [status, subtitle].filter(Boolean).join(' · ') };
+    }
+  };
+}
+
 const productCategory = defineType({
   name: 'productCategory',
-  title: 'Product Category Cards',
+  title: 'Product category',
   type: 'document',
   fields: [
     defineField({
@@ -29,18 +39,24 @@ const productCategory = defineType({
     defineField({ name: 'image', title: 'Card image', type: 'image', options: { hotspot: true }, validation: (rule) => rule.required() }),
     defineField({ name: 'order', title: 'Display order', type: 'number', initialValue: 100 })
   ],
-  preview: { select: { title: 'title', subtitle: 'subtitle', media: 'image' } }
+  preview: contentPreview({ title: 'title', subtitle: 'subtitle', media: 'image' })
 });
 
 const product = defineType({
   name: 'product',
-  title: 'Products',
+  title: 'Product',
   type: 'document',
+  groups: [
+    { name: 'details', title: 'Details', default: true },
+    { name: 'photos', title: 'Photos' },
+    { name: 'specs', title: 'Specs & colours' }
+  ],
   fields: [
-    defineField({ name: 'name', title: 'Product name', type: 'string', description: 'This name appears on the website product cards and detail page.', validation: (rule) => rule.required() }),
-    defineField({ name: 'slug', title: 'Page address', type: 'slug', description: 'This controls the product page URL. Keep it unchanged when only correcting the display name.', options: { source: 'name', maxLength: 80 }, validation: (rule) => rule.required() }),
+    defineField({ name: 'name', group: 'details', title: 'Product name', type: 'string', description: 'This name appears on the website product cards and detail page.', validation: (rule) => rule.required() }),
+    defineField({ name: 'slug', group: 'details', title: 'Page address', type: 'slug', description: 'This controls the product page URL. Keep it unchanged when only correcting the display name.', options: { source: 'name', maxLength: 80 }, validation: (rule) => rule.required() }),
     defineField({
       name: 'categoryRef',
+      group: 'details',
       title: 'Primary category',
       type: 'reference',
       to: [{ type: 'productCategory' }],
@@ -56,31 +72,31 @@ const product = defineType({
       of: [{ type: 'reference', to: [{ type: 'productCategory' }] }]
     }),
     defineField({ name: 'additionalCategories', title: 'Legacy additional category keys', type: 'array', hidden: true, of: [{ type: 'string' }] }),
-    defineField({ name: 'isVisible', title: 'Show on website', type: 'boolean', description: 'Turn this off to hide the product. Click Publish after editing to apply changes.', initialValue: true }),
-    defineField({ name: 'tag', title: 'Short label', type: 'string' }),
-    defineField({ name: 'subtitle', title: 'Subtitle', type: 'string' }),
-    defineField({ name: 'badge', title: 'Badge', type: 'string' }),
-    defineField({ name: 'overview', title: 'Description', type: 'text', rows: 4 }),
-    defineField({ name: 'image', title: 'Main product photo', type: 'image', options: { hotspot: true }, validation: (rule) => rule.required() }),
-    defineField({ name: 'gallery', title: 'Additional product photos', type: 'array', of: [{ type: 'image', options: { hotspot: true } }] }),
-    defineField({ name: 'imageFit', title: 'Image fit', type: 'string', options: { list: [{ title: 'Fit entire product', value: 'contain' }, { title: 'Fill image area', value: 'cover' }] } }),
-    defineField({ name: 'imageBackground', title: 'Image background color', type: 'string' }),
-    defineField({ name: 'specs', title: 'Specifications', type: 'array', of: [{ type: 'object', fields: [defineField({ name: 'label', title: 'Label', type: 'string' }), defineField({ name: 'value', title: 'Value', type: 'string' })] }] }),
-    defineField({ name: 'colors', title: 'Available colors', type: 'array', description: 'Open each color to set its name, swatch, photo, and its own PVDF coating status.', of: [{ type: 'object', fields: [
+    defineField({ name: 'isVisible', group: 'details', title: 'Show on website', type: 'boolean', description: 'Turn this off to hide the product. Click Publish after editing to apply changes.', initialValue: true }),
+    defineField({ name: 'tag', group: 'details', title: 'Short label', type: 'string' }),
+    defineField({ name: 'subtitle', group: 'details', title: 'Subtitle', type: 'string' }),
+    defineField({ name: 'badge', group: 'details', title: 'Badge', type: 'string' }),
+    defineField({ name: 'overview', group: 'details', title: 'Description', type: 'text', rows: 4 }),
+    defineField({ name: 'image', group: 'photos', title: 'Main product photo', type: 'image', options: { hotspot: true }, validation: (rule) => rule.required() }),
+    defineField({ name: 'gallery', group: 'photos', title: 'Additional product photos', type: 'array', of: [{ type: 'image', options: { hotspot: true } }] }),
+    defineField({ name: 'imageFit', group: 'photos', title: 'Image fit', type: 'string', options: { list: [{ title: 'Fit entire product', value: 'contain' }, { title: 'Fill image area', value: 'cover' }] } }),
+    defineField({ name: 'imageBackground', group: 'photos', title: 'Image background color', type: 'string' }),
+    defineField({ name: 'specs', group: 'specs', title: 'Specifications', type: 'array', of: [{ type: 'object', fields: [defineField({ name: 'label', title: 'Label', type: 'string' }), defineField({ name: 'value', title: 'Value', type: 'string' })] }] }),
+    defineField({ name: 'colors', group: 'specs', title: 'Available colors', type: 'array', description: 'Open each color to set its name, swatch, photo, and its own PVDF coating status.', of: [{ type: 'object', fields: [
       defineField({ name: 'name', title: 'Color name', type: 'string' }),
       defineField({ name: 'hex', title: 'Swatch color (hex)', type: 'string' }),
       defineField({ name: 'coating', title: 'PVDF coating', type: 'string', description: 'Choose the coating status for this color only.', options: { list: [{ title: 'PVDF coated', value: 'PVDF coated' }, { title: 'No PVDF coating', value: 'No PVDF coating' }] } }),
       defineField({ name: 'image', title: 'Color product photo', type: 'image', options: { hotspot: true } })
     ] }] }),
-    defineField({ name: 'idealFor', title: 'Ideal for', type: 'string' }),
-    defineField({ name: 'order', title: 'Display order', type: 'number', initialValue: 100 })
+    defineField({ name: 'idealFor', group: 'specs', title: 'Ideal for', type: 'string' }),
+    defineField({ name: 'order', group: 'details', title: 'Display order', type: 'number', initialValue: 100 })
   ],
-  preview: { select: { title: 'name', media: 'image' } }
+  preview: contentPreview({ title: 'name', subtitle: 'categoryRef.title', media: 'image' })
 });
 
 const project = defineType({
   name: 'project',
-  title: 'Projects',
+  title: 'Project',
   type: 'document',
   fields: [
     defineField({ name: 'title', title: 'Project title', type: 'string', validation: (rule) => rule.required() }),
@@ -94,12 +110,12 @@ const project = defineType({
     defineField({ name: 'description', title: 'Description', type: 'text', rows: 3 }),
     defineField({ name: 'order', title: 'Display order', type: 'number', initialValue: 100 })
   ],
-  preview: { select: { title: 'title', subtitle: 'location', media: 'image' } }
+  preview: contentPreview({ title: 'title', subtitle: 'location', media: 'image' })
 });
 
 const faq = defineType({
   name: 'faq',
-  title: 'FAQs',
+  title: 'FAQ',
   type: 'document',
   fields: [
     defineField({ name: 'question', title: 'Question', type: 'string', validation: (rule) => rule.required() }),
@@ -107,12 +123,12 @@ const faq = defineType({
     defineField({ name: 'answer', title: 'Answer', type: 'text', rows: 4, validation: (rule) => rule.required() }),
     defineField({ name: 'order', title: 'Display order', type: 'number', initialValue: 100 })
   ],
-  preview: { select: { title: 'question' } }
+  preview: contentPreview({ title: 'question' })
 });
 
 const testimonial = defineType({
   name: 'testimonial',
-  title: 'Testimonials',
+  title: 'Testimonial',
   type: 'document',
   fields: [
     defineField({ name: 'quote', title: 'Customer quote', type: 'text', rows: 4, validation: (rule) => rule.required() }),
@@ -124,7 +140,7 @@ const testimonial = defineType({
     defineField({ name: 'videoThumbnail', title: 'Video thumbnail (optional)', type: 'image', description: 'Upload a landscape image to use as the clickable video preview.', options: { hotspot: true } }),
     defineField({ name: 'order', title: 'Display order', type: 'number', initialValue: 100 })
   ],
-  preview: { select: { title: 'customerName', subtitle: 'role', media: 'photo' } }
+  preview: contentPreview({ title: 'customerName', subtitle: 'role', media: 'photo' })
 });
 
 export const schemaTypes = [productCategory, product, project, faq, testimonial];

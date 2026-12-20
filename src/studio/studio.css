@@ -1,0 +1,177 @@
+.of-studio {
+  --paper: #fff;
+  --canvas: #f2f7f8;
+  --ink: #0e323a;
+  --muted: #547079;
+  --line: #dce8eb;
+  --accent: #027a9f;
+  --tint: #e4f6fb;
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: flex;
+  flex-direction: column;
+  height: 100dvh;
+  overflow: hidden;
+  background: var(--canvas);
+  color: var(--ink);
+}
+
+.of-studio[data-appearance="dark"] {
+  --paper: #10292f;
+  --canvas: #071a20;
+  --ink: #effbff;
+  --muted: #a0c0c9;
+  --line: #28464e;
+  --accent: #65d5f6;
+  --tint: #143d4b;
+}
+
+.of-workspace { flex: 1; min-height: 0; }
+.of-studio-icon { width: 100%; height: 100%; object-fit: contain; }
+.of-header, .of-brand, .of-actions, .of-actions > *, .of-guide-heading,
+.of-shortcuts, .of-shortcuts a, .of-row, .of-panel-heading, .of-hidden, .of-kicker {
+  display: flex;
+  align-items: center;
+}
+.of-header {
+  justify-content: space-between;
+  flex: none;
+  padding: 10px clamp(14px, 3vw, 42px);
+  border-bottom: 1px solid var(--line);
+  background: var(--paper);
+  font: 600 14px/1.4 Inter, sans-serif;
+}
+.of-brand { gap: 16px; }
+.of-brand img { width: 130px; height: auto; }
+.of-studio[data-appearance="dark"] .of-brand img { padding: 4px 7px; background: white; border-radius: 8px; }
+.of-brand span { border-left: 1px solid var(--line); padding-left: 16px; font-size: 17px; letter-spacing: -.04em; }
+.of-actions { gap: 14px; }
+.of-actions > *, .of-shortcuts a { min-height: 40px; gap: 8px; padding: 0 15px; border-radius: 10px; justify-content: center; }
+.of-actions button { color: var(--muted); }
+.of-actions a { color: white; background: #0e3a46; }
+.of-studio[data-appearance="dark"] .of-actions a { color: #052e3b; background: var(--accent); }
+.of-actions a:hover { background: #006d8b; }
+.of-guide {
+  margin: auto;
+  width: min(450px, 92vw);
+  padding: 24px;
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  background: var(--paper);
+  color: var(--ink);
+  box-shadow: 0 24px 80px #031f2840;
+}
+.of-guide::backdrop { background: #021e29a8; }
+.of-guide-heading, .of-panel-heading { justify-content: space-between; }
+.of-guide h2 { font-size: 22px; font-weight: 750; }
+.of-guide button, .of-panel-heading button { display: grid; place-items: center; width: 36px; height: 36px; border-radius: 50%; }
+.of-guide section { display: flex; gap: 16px; margin-top: 20px; padding-top: 20px; border-top: 1px solid var(--line); }
+.of-guide section svg { flex: none; width: 21px; color: var(--accent); }
+.of-guide h3 { font-size: 16px; font-weight: 700; }
+.of-guide p { color: var(--muted); font: 400 14px/1.6 Inter, sans-serif; margin-top: 6px; }
+
+/* Keep the provider controls native. The workspace icon identifies the sign-in card. */
+.of-workspace > [data-ui="Card"]:has(> [data-ui="Flex"] > [data-ui="Container"] .of-studio-icon) {
+  background: radial-gradient(ellipse at 50% 5%, var(--tint), transparent 65%), var(--canvas);
+  overflow-y: auto;
+  & > [data-ui="Flex"] > [data-ui="Container"] {
+    width: 100%;
+    max-width: 376px;
+  }
+  & [data-ui="Card"]:has(.of-studio-icon) {
+    border-radius: 20px;
+    box-shadow: 0 16px 54px #052b3717, 0 0 0 1px var(--line);
+    overflow: hidden;
+    padding: 0 12px 12px;
+  }
+  & [data-ui="Card"]:has(.of-studio-icon)::before {
+    content: "";
+    display: block;
+    margin: 0 -12px 8px;
+    height: clamp(78px, 18vh, 164px);
+    background: linear-gradient(15deg, #002b3b40, transparent), url('../assets/roof-42.avif') center 43% / cover;
+  }
+  & [data-ui="Button"] { min-height: 42px; border-radius: 9px; }
+}
+
+/* Overview */
+.of-overview { height: 100%; overflow: auto; background: var(--canvas); color: var(--ink); font: 400 14px/1.45 Inter, sans-serif; }
+.of-container { max-width: 1200px; margin: 0 auto; padding: clamp(18px, 2.6vw, 36px); }
+.of-overview a { text-decoration: none; color: inherit; }
+.of-hero {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  border-radius: 22px;
+  padding: clamp(26px, 3.2vw, 42px);
+  background: #0a3540;
+  color: white;
+}
+.of-hero::before, .of-hero::after { content: ""; position: absolute; inset: 0; z-index: -1; }
+.of-hero::before { left: 35%; background: url('../assets/roof-42.avif') center 38% / cover; }
+.of-hero::after { background: linear-gradient(100deg, #092d36 0%, #0a3d49 40%, #0a3d49a6 55%, #0a3d4900 78%); }
+.of-kicker { gap: 10px; font-size: 11px; text-transform: uppercase; letter-spacing: .13em; font-weight: 700; color: #8ce6ff; }
+.of-kicker span { width: 26px; height: 2px; border-radius: 1px; background: currentColor; }
+.of-hero h1 { font-size: clamp(28px, 3.1vw, 42px); line-height: 1.15; letter-spacing: -.045em; font-weight: 700; margin: 14px 0 5px; overflow-wrap: anywhere; max-width: 62%; }
+.of-hero p { font-size: 15px; color: #d9eaee; }
+.of-shortcuts { margin-top: 25px; gap: 12px; }
+.of-shortcuts a { font-size: 14px; font-weight: 650; min-height: 42px; background: #ffffff14; border: 1px solid #ffffff59; }
+.of-shortcuts a:first-child { background: #fff; color: #0c3842; }
+.of-shortcuts a:hover { background: #c5f5ff; color: #0c3842; }
+.of-panels { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; margin-top: 22px; }
+.of-panel { min-width: 0; background: var(--paper); border-radius: 18px; border: 1px solid var(--line); padding: 0 20px 6px; }
+.of-panel-heading { height: 62px; color: var(--muted); font-size: 12px; font-weight: 550; }
+.of-panel-heading h2 { font-size: 18px; color: var(--ink); font-weight: 700; }
+.of-row { min-height: 70px; gap: 13px; border-top: 1px solid var(--line); }
+.of-row > svg { color: var(--muted); flex-shrink: 0; }
+.of-row:hover strong, .of-row:hover > svg { color: var(--accent); }
+.of-tile, .of-thumb { width: 44px; height: 44px; flex: none; border-radius: 11px; }
+.of-tile { display: grid; place-items: center; background: var(--tint); color: var(--accent); }
+.of-productCategory { background: #eef0ff; color: #5554a7; }
+.of-project { background: #dff5ed; color: #08775a; }
+.of-testimonial { background: #fff2df; color: #a65a12; }
+.of-faq { background: #f1edfc; color: #7f4da6; }
+.of-thumb { width: 56px; object-fit: cover; background: var(--canvas); }
+.of-label { flex: 1; min-width: 0; }
+.of-label strong, .of-label small { display: block; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.of-label strong { font-weight: 650; font-size: 14px; }
+.of-label small { margin-top: 3px; font-size: 12px; color: var(--muted); }
+.of-count { border-radius: 8px; padding: 4px 10px; color: var(--ink); background: var(--canvas); font-weight: 650; font-variant-numeric: tabular-nums; }
+.of-message { padding: 24px 0; color: var(--muted); }
+.of-message button { font-weight: 650; text-decoration: underline; }
+.of-hidden { color: var(--muted); gap: 5px; font-size: 12px; }
+.of-header button:hover, .of-panel-heading button:hover, .of-row:hover .of-count { background: var(--tint); color: var(--accent); }
+
+@media (max-width: 820px) {
+  .of-panels { grid-template-columns: 1fr; gap: 16px; margin-top: 16px; }
+  .of-hero::after { background: linear-gradient(100deg, #092d36 0%, #0a3d49 43%, #0a3d495c 100%); }
+  .of-hero h1 { max-width: 100%; }
+}
+@media (max-width: 600px) {
+  .of-header { padding: 8px 12px; }
+  .of-brand { gap: 9px; }
+  .of-brand img { width: 99px; }
+  .of-brand span { font-size: 14px; padding-left: 9px; }
+  .of-actions { gap: 4px; }
+  .of-actions > * { min-height: 38px; padding: 0 9px; font-size: 12px; gap: 4px; }
+  .of-actions button { width: 38px; }
+  .of-actions button span { display: none; }
+  .of-container { padding: 14px; }
+  .of-hero { padding: 24px 18px; border-radius: 16px; }
+  .of-hero::before { left: 0; }
+  .of-hero::after { background: linear-gradient(70deg, #052e38fa 6%, #052e38da 60%, #052e3852 100%); }
+  .of-hero p { font-size: 14px; }
+  .of-shortcuts { gap: 8px; }
+  .of-shortcuts a { flex: 1; padding: 0 6px; gap: 5px; font-size: 13px; }
+  .of-panel { padding: 0 14px 4px; }
+  .of-panel-heading h2 { font-size: 16px; }
+  .of-row { gap: 10px; }
+  .of-tile, .of-thumb { width: 38px; height: 38px; border-radius: 9px; }
+  .of-count { padding: 3px 7px; }
+  .of-label small { white-space: normal; }
+}
+@media (max-width: 350px) {
+  .of-brand span { display: none; }
+  .of-shortcuts a { font-size: 12px; }
+}
