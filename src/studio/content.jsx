@@ -1,3 +1,4 @@
+import { policies } from '../data/policies';
 import { useRouter } from '../router/Router';
 import { createContext, useContext, useEffect, useRef, useState } from 'react';
 import { products as localProducts } from '../data/products';
@@ -5,7 +6,9 @@ import { projects as localProjects, projectGallery as localProjectGallery } from
 import { faqs as localFaqs } from '../data/faqs';
 import { categoryCards as localCategories } from '../data/productCategoryCards';
 
+const designDefaults = { settings: {}, homeDesign: {}, legalDesign: {} };
 const localContent = {
+  ...designDefaults,
   products: localProducts,
   projects: localProjects,
   projectGallery: localProjectGallery,
@@ -14,6 +17,7 @@ const localContent = {
   categories: localCategories
 };
 const emptyContent = {
+  ...designDefaults,
   products: [],
   projects: [],
   projectGallery: [],
@@ -24,10 +28,16 @@ const emptyContent = {
 const ContentContext = createContext(null);
 const projectId = import.meta.env.VITE_SANITY_PROJECT_ID;
 const dataset = import.meta.env.VITE_SANITY_DATASET || 'production';
+const website = '*[_id == "websiteSettings" && _type == "websiteSettings"][0]';
 const queries = {
-  categories: `*[_type == "productCategory"] | order(order asc) {"documentId": _id, "id": key, isVisible, title, subtitle, description, "image": image.asset->url, order}`,
+  settings: website + `{theme, devices, seo, legal{
+    privacy{title}, terms{title}, warranty{title}, disclaimer{title}
+  }}`,
+  homeDesign: website + '{slides, autoplay, slideSeconds, highlights, sections}',
+  legalDesign: website + '{legal}',
+  categories: `*[_type == "productCategory"] | order(order asc) {"documentId": _id, "id": key, isVisible, seo, title, subtitle, description, "image": image.asset->url, order}`,
   products: `*[_type == "product" && defined(slug.current)] | order(order asc) {
-    "documentId": _id, "id": slug.current, isVisible, name,
+    "documentId": _id, "id": slug.current, isVisible, seo, name,
     "category": coalesce(categoryRef->key, category),
     "additionalCategories": coalesce(additionalCategoryRefs[]->key, additionalCategories),
     tag, subtitle, badge, overview,
@@ -47,10 +57,12 @@ const queries = {
 };
 
 // Both project views use the same Sanity documents but different local ordering.
-const home = ['products', 'projects', 'faqs', 'testimonials'];
-const catalogue = ['products', 'categories'];
-const projects = ['projectGallery'];
-const contact = ['faqs'];
+const home = ['settings', 'homeDesign', 'products', 'projects', 'faqs', 'testimonials'];
+const catalogue = ['settings', 'products', 'categories'];
+const projects = ['settings', 'projectGallery'];
+const contact = ['settings', 'faqs'];
+const legal = ['settings', 'legalDesign'];
+const standard = ['settings'];
 const none = [];
 
 export function collectionsFor(path) {
@@ -58,7 +70,9 @@ export function collectionsFor(path) {
   if (path === '/projects') return projects;
   if (path === '/contact') return contact;
   if (path === '/products' || path.startsWith('/products/') || path.startsWith('/product-categories/')) return catalogue;
-  return none;
+  if (Object.hasOwn(policies, path)) return legal;
+  if (path === '/studio' || path.startsWith('/studio/')) return none;
+  return standard;
 }
 
 export function selectContent(content, keys) {
@@ -124,6 +138,9 @@ export async function loadContent(keys = Object.keys(localContent), signal) {
     [...projectEdits].filter(([, item]) => item.isVisible !== false).map(([id]) => id)
   );
   return {
+    settings: result.settings || {},
+    homeDesign: result.homeDesign || {},
+    legalDesign: result.legalDesign || {},
     products: mergeVisible(localProducts, productEdits, (item) => item.id),
     projects: mergeVisible(localProjects, projectEdits, (item) => item.id),
     projectGallery: mergeVisible(localProjectGallery.filter((item) => visibleProjectIds.has(item.id)), projectEdits, (item) => item.id),
@@ -133,10 +150,10 @@ export async function loadContent(keys = Object.keys(localContent), signal) {
   };
 }
 
-export function ManagedContentProvider({ children, initialContent }) {
+export function ManagedContentProvider({ children, initialContent, preview }) {
   const { path } = useRouter();
   const keys = collectionsFor(path);
-  const [managed, setManaged] = useState(projectId ? initialContent || {} : localContent);
+  const [managed, setManaged] = useState(initialContent || (projectId ? {} : localContent));
   const [failed, setFailed] = useState(null);
   const lastRequest = useRef(new Map());
   const missing = keys.some(key => !managed[key]);
@@ -195,7 +212,9 @@ export function ManagedContentProvider({ children, initialContent }) {
   }, [keys]);
 
   const isLoading = failed !== keys && missing;
-  return <ContentContext.Provider value={{ ...emptyContent, ...managed, isLoading }}>{children}</ContentContext.Provider>;
+  const settings = { ...managed.settings, ...(keys === home && managed.homeDesign), ...(keys === legal && managed.legalDesign) };
+  const content = { ...emptyContent, ...managed, settings, isLoading };
+  return <ContentContext.Provider value={preview ? preview(content) : content}>{children}</ContentContext.Provider>;
 }
 
 export function useManagedContent() {

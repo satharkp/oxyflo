@@ -1,13 +1,30 @@
 import { useRef, useState } from 'react';
-import { Studio } from 'sanity';
+import { Studio, set } from 'sanity';
 import { color } from '@sanity/color';
 import { usePrefersDark } from '@sanity/ui';
 import { buildTheme } from '@sanity/ui/theme';
 import { ArrowUpRight, BookOpen, Eye, Images, LayoutDashboard, Send, X } from 'lucide-react';
-import baseConfig from '../../sanity.config.js';
+import WebsitePreview from './WebsitePreview';
+import { createConfig } from '../../sanity.config.js';
 import logo from '../assets/oxyflo-logo.webp';
 import Overview from './Overview';
 import './studio.css';
+
+const baseConfig = createConfig(WebsitePreview);
+
+function StudioInput(props) {
+  if (props.schemaType.name !== 'string' || !['primaryColor', 'accentColor'].includes(props.path.at(-1))) {
+    return props.renderDefault(props);
+  }
+  return (
+    <div className="of-colour">
+      <input type="color" aria-label={props.path.at(-1) === 'primaryColor' ? 'Choose primary colour' : 'Choose accent colour'} disabled={props.readOnly}
+        value={/^#[a-f0-9]{6}$/i.test(props.value) ? props.value : (props.path.at(-1) === 'primaryColor' ? '#0e323a' : '#0995c2')}
+        onChange={event => props.onChange(set(event.target.value))} />
+      <div>{props.renderDefault(props)}</div>
+    </div>
+  );
+}
 
 function BrandIcon() {
   return <img className="of-studio-icon" alt="" src="/favicon.svg" />;
@@ -26,6 +43,7 @@ const theme = buildTheme({
 
 const config = {
   ...baseConfig,
+  form: { components: { input: StudioInput } },
   title: 'OxyFlo Studio',
   icon: BrandIcon,
   theme,
@@ -56,6 +74,10 @@ function StudioHeader() {
           <h2 id="of-guide-title">Editing guide</h2>
           <button type="button" aria-label="Close editing guide" onClick={() => guide.current.close()}><X size={20} /></button>
         </div>
+        <section>
+          <Eye aria-hidden />
+          <div><h3>Design and preview</h3><p>Open <strong>Website Design &amp; Settings</strong> from Overview. Use the tabs to customise the site. Select <strong>Live preview</strong> to see a page on mobile or desktop. Publishing applies all changes in this document together.</p></div>
+        </section>
         <section>
           <Images aria-hidden />
           <div><h3>Update a product</h3><p>Open Content, then Products. Select a product and use Details, Photos or Specs &amp; colours to make your changes.</p></div>

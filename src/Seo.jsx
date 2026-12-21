@@ -1,3 +1,6 @@
+import { sitePages } from './design/routes';
+import { imageUrl } from './design/media';
+import { policyFor } from './design/policies';
 import { policies } from './data/policies';
 import { useManagedContent } from './studio/content';
 import { useRouter } from './router/Router';
@@ -21,7 +24,7 @@ export function safeJson(data) {
 
 export default function Seo() {
   const { path } = useRouter();
-  const { products, categories, isLoading } = useManagedContent();
+  const { products, categories, isLoading, settings } = useManagedContent();
   const product = products.find(p => '/products/' + p.id === path);
   const category = categories.find(c => '/product-categories/' + encodeURIComponent(c.id) === path);
   const item = product || category;
@@ -37,22 +40,26 @@ export default function Seo() {
   const [name, copy] = pages[path] || (product
     ? [product.name, product.overview || product.subtitle]
     : [categoryNames[category.id] || category.title + ' collection', category.description]);
-  const title = name + ' | OxyFlo';
-  const text = (copy || 'Explore ' + name + ' from OxyFlo in Kerala. Contact Hadhi Aqua Lines for specifications and availability.').trim();
+  const page = sitePages.find(entry => entry.path === path);
+  const custom = item?.seo || settings.seo?.[page?.key];
+  const policy = policyFor(path, settings);
+  const heading = custom?.title?.trim() || policy?.title || name;
+  const title = /\boxyflo$/i.test(heading) ? heading : heading + ' | OxyFlo';
+  const text = (custom?.description?.trim() || policy?.description || copy || 'Explore ' + name + ' from OxyFlo in Kerala. Contact Hadhi Aqua Lines for specifications and availability.').trim();
   const description = text.length > 160 ? text.slice(0,157).replace(/\s+\S*$/, '') + '…' : text;
   const url = origin + path;
-  const image = new URL(item?.image || '/catalog/pdf1_img_45.jpg', origin).href;
+  const image = imageUrl(custom?.image, 1200, 630) || new URL(item?.image || '/catalog/pdf1_img_45.jpg', origin).href;
   const org = { '@id': origin + '/#organization' };
   const trail = [['Home', '/']];
   if (item) trail.push(['Products', '/products']);
-  if (path !== '/') trail.push([name, path]);
+  if (path !== '/') trail.push([policy?.title || name, path]);
   const graph = [
     { ...org, '@type': 'Organization', name: 'OxyFlo', url: origin + '/',
       logo: origin + '/oxyflo-logo.png', email: contact.email, telephone: contact.customerCareRaw,
       sameAs: [contact.instagram], address: { '@type': 'PostalAddress', streetAddress: 'Kuruvattoor, Vallappuzha',
         addressLocality: 'Palakkad', addressRegion: 'Kerala', postalCode: '679336', addressCountry: 'IN' } },
     { '@type': 'WebSite', '@id': origin + '/#website', name: 'OxyFlo', url: origin + '/', publisher: org },
-    { '@type': category || path === '/products' ? 'CollectionPage' : 'WebPage', name, description, url,
+    { '@type': category || path === '/products' ? 'CollectionPage' : 'WebPage', name: heading, description, url,
       isPartOf: { '@id': origin + '/#website' }, ...(product && { mainEntity: { '@type': 'Product',
         name, description, image, url, brand: { '@type': 'Brand', name: 'OxyFlo' } } }) }
   ];
@@ -68,6 +75,9 @@ export default function Seo() {
     <meta property="og:url" content={url} />
     <meta property="og:site_name" content="OxyFlo" />
     <meta property="og:image" content={image} />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={image} />
     <meta name="twitter:card" content="summary_large_image" />
     <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: safeJson({ '@context': 'https://schema.org', '@graph': graph }) }} />
   </>;

@@ -175,3 +175,32 @@
   .of-brand span { display: none; }
   .of-shortcuts a { font-size: 12px; }
 }
+
+.of-design {
+  display: flex; align-items: center; gap: 14px; margin-top: 20px; padding: 16px 20px;
+  background: var(--paper); border: 1px solid var(--line); border-radius: 16px;
+}
+.of-design:hover, .of-design:focus-visible { border-color: var(--accent); }
+.of-design .of-label strong { font-size: 16px; }
+.of-design .of-label small, .of-design .of-label strong { white-space: normal; }
+.of-design-hint { font-size: 13px; font-weight: 650; color: var(--accent); }
+.of-colour { display: flex; align-items: center; gap: 10px; }
+.of-colour input[type=color] { width: 44px; height: 40px; border-radius: 8px; cursor: pointer; }
+.of-colour > div { flex: 1; }
+.of-preview { display: flex; flex-direction: column; height: 100%; color: var(--ink); background: var(--paper); font: 400 14px/1.5 Inter, sans-serif; }
+.of-preview-bar { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 10px 14px; }
+.of-preview-bar strong { min-width: 0; white-space: nowrap; text-overflow: ellipsis; overflow: hidden; }
+.of-preview-bar select { min-width: 0; color: var(--ink); background: var(--paper); border: 1px solid var(--line); border-radius: 7px; padding: 6px; }
+.of-preview-bar > div { display: flex; }
+.of-preview-bar button { display: grid; place-items: center; padding: 10px; border-radius: 7px; }
+.of-preview-bar button[aria-pressed=true] { background: var(--tint); color: var(--accent); }
+.of-stage { position: relative; overflow: hidden; min-height: 0; flex: 1; background: var(--canvas); }
+.of-stage p { padding: 18px; }
+.of-stage iframe { position: absolute; top: 0; max-width: none; border: none; background: white; transform-origin: top left; box-shadow: 0 1px 16px #041a2412; }
+.of-preview-info { padding: 10px 16px; max-height: 34%; overflow: auto; }
+.of-preview-info summary { color: var(--muted); font-weight: 600; cursor: pointer; }
+.of-preview-info strong { display: block; color: var(--accent); font-size: 17px; margin-top: 6px; }
+@media (max-width: 640px) {
+  .of-design { padding: 14px; gap: 10px; margin-top: 14px; }
+  .of-design-hint { display: none; }
+}

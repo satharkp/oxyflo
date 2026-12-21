@@ -1,3 +1,5 @@
+import { useManagedContent } from '../../studio/content';
+import { policyFor } from '../../design/policies';
 import logo from '../../assets/oxyflo-logo.webp';
 import { policies } from '../../data/policies';
 import { Instagram, MapPin, Mail, Phone, ArrowRight } from 'lucide-react';
@@ -19,6 +21,7 @@ const pageLinks = [
 ];
 
 export default function Footer() {
+  const { settings } = useManagedContent();
   return (
     <footer className="bg-[#061a1f] text-white">
       <div className="mx-auto max-w-[1380px] px-5 py-14 sm:px-8 lg:py-16">
@@ -64,7 +67,7 @@ export default function Footer() {
           <span>© {new Date().getFullYear()} OXYFLO® · Hadhi Aqua Lines</span>
           <nav aria-label="Policies" className="flex flex-wrap gap-x-5 gap-y-3 text-slate-300">
             {Object.entries(policies).map(([href, page]) => (
-              <Link key={href} href={href} className="hover:text-cyan-200">{page.title}</Link>
+              <Link key={href} href={href} className="hover:text-cyan-200">{policyFor(href, settings)?.title || page.title}</Link>
             ))}
           </nav>
         </div>

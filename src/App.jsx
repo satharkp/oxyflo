@@ -6,7 +6,8 @@ import { RouterProvider, useRouter } from './router/Router';
 import Navbar from './components/layout/Navbar';
 import Footer from './components/layout/Footer';
 import MobileContact from './components/layout/MobileContact';
-import { ManagedContentProvider } from './studio/content.jsx';
+import WebsiteTheme from './design/WebsiteTheme';
+import { useManagedContent, ManagedContentProvider } from './studio/content.jsx';
 import StudioSetup from './studio/StudioSetup';
 
 import HomePage from './pages/HomePage';
@@ -23,6 +24,7 @@ const SanityStudio = import.meta.env.SSR ? null : lazy(() => import('./studio/Sa
 
 function PageContent() {
   const { path } = useRouter();
+  const { settings } = useManagedContent();
 
   if (path === '/studio' || path.startsWith('/studio/')) {
     if (!import.meta.env.VITE_SANITY_PROJECT_ID) return <StudioSetup />;
@@ -30,7 +32,7 @@ function PageContent() {
   }
 
   const renderCurrentPage = () => {
-    if (Object.hasOwn(policies, path)) return <PolicyPage policy={policies[path]} />;
+    if (Object.hasOwn(policies, path)) return <PolicyPage />;
 
     // Category pages: /product-categories/:key
     if (path.startsWith('/product-categories/')) {
@@ -62,21 +64,21 @@ function PageContent() {
   };
 
   return (
-    <div className="min-h-screen bg-[#f8fafb] font-sans text-slate-900 flex flex-col justify-between">
+    <WebsiteTheme settings={settings} className="min-h-screen bg-[#f8fafb] font-sans text-slate-900 flex flex-col justify-between">
       <Navbar />
       <main className="flex-1">
         {renderCurrentPage()}
       </main>
       <Footer />
       <MobileContact />
-    </div>
+    </WebsiteTheme>
   );
 }
 
-export default function App({ initialPath, initialContent }) {
+export default function App({ initialPath, initialContent, preview }) {
   return (
     <RouterProvider initialPath={initialPath}>
-      <ManagedContentProvider initialContent={initialContent}>
+      <ManagedContentProvider initialContent={initialContent} preview={preview}>
         <Seo />
         <PageContent />
       </ManagedContentProvider>

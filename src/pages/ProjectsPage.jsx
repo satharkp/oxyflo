@@ -22,7 +22,7 @@ export default function ProjectsPage() {
             <h2 className="mt-2 font-heading text-3xl font-extrabold text-[#0e323a]">
               Kerala Architectural Installation Gallery
             </h2>
-            <div className="h-1 w-16 mx-auto mt-3 rounded-full" style={{ backgroundColor: '#0995c2' }} />
+            <div className="h-1 w-16 mx-auto mt-3 rounded-full" style={{ backgroundColor: 'var(--of-accent, #0995c2)' }} />
             <p className="mt-3 text-sm text-[#4b656e] font-normal">
               Direct high-resolution captures from our brochure documentation across Kerala districts.
             </p>

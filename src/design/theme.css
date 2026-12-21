@@ -1,0 +1,35 @@
+.of-site[data-primary] {
+  --of-primary-deep: color-mix(in srgb, var(--of-primary) 56%, black);
+  --of-primary-hover: color-mix(in srgb, var(--of-primary) 89%, white);
+}
+.of-site[data-accent] {
+  --of-accent-text: color-mix(in srgb, var(--of-accent) 84%, black);
+  --of-accent-hover: color-mix(in srgb, var(--of-accent) 74%, black);
+  --of-accent-bright: color-mix(in srgb, var(--of-accent) 46%, white);
+  --of-accent-soft: color-mix(in srgb, var(--of-accent) 9%, white);
+}
+.of-site[data-heading-font] :is(h1, h2, h3, h4, h5, h6, .font-heading) {
+  font-family: var(--of-heading-font);
+}
+.of-site main {
+  --of-text-scale: var(--of-mobile-text, 1);
+  --of-heading-scale: var(--of-mobile-heading, 1);
+  --of-spacing-scale: var(--of-mobile-spacing, 1);
+  font-size: calc(1rem * var(--of-text-scale));
+}
+.of-site main :is(h1, h2, h3, h4, h5, h6, .font-heading) {
+  --of-text-scale: var(--of-heading-scale);
+}
+@media (max-width: 767px) {
+  .of-site[data-gutter] main :is(.max-w-\[1380px\], .max-w-\[1180px\], .max-w-6xl):is(.px-4, .px-5) {
+    padding-inline: var(--of-gutter);
+  }
+}
+@media (min-width: 768px) {
+  .of-site main {
+    --of-text-scale: var(--of-desktop-text, 1);
+    --of-heading-scale: var(--of-desktop-heading, 1);
+    --of-spacing-scale: var(--of-desktop-spacing, 1);
+  }
+  .of-site main .max-w-\[1380px\] { max-width: var(--of-content-width, 1380px); }
+}

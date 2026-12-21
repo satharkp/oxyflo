@@ -1,3 +1,4 @@
+import { websiteSettings, seoField } from '../design/settingsSchema.js';
 import { defineType, defineField } from 'sanity';
 
 function contentPreview(fields) {
@@ -14,8 +15,10 @@ const productCategory = defineType({
   name: 'productCategory',
   title: 'Product category',
   type: 'document',
+  groups: [{ name: 'details', title: 'Details', default: true }, { name: 'seo', title: 'SEO' }],
   fields: [
     defineField({
+      group: 'details',
       name: 'key',
       title: 'Category key',
       type: 'string',
@@ -32,12 +35,13 @@ const productCategory = defineType({
         return duplicate ? 'This category key is already in use.' : true;
       })
     }),
-    defineField({ name: 'isVisible', title: 'Show on website', type: 'boolean', description: 'Turn this off to hide the category card. Click Publish to apply changes.', initialValue: true }),
-    defineField({ name: 'title', title: 'Card title', type: 'string', validation: (rule) => rule.required() }),
-    defineField({ name: 'subtitle', title: 'Short label', type: 'string' }),
-    defineField({ name: 'description', title: 'Card description', type: 'text', rows: 3 }),
-    defineField({ name: 'image', title: 'Card image', type: 'image', options: { hotspot: true }, validation: (rule) => rule.required() }),
-    defineField({ name: 'order', title: 'Display order', type: 'number', initialValue: 100 })
+    defineField({ group: 'details', name: 'isVisible', title: 'Show on website', type: 'boolean', description: 'Turn this off to hide the category card. Click Publish to apply changes.', initialValue: true }),
+    defineField({ group: 'details', name: 'title', title: 'Card title', type: 'string', validation: (rule) => rule.required() }),
+    defineField({ group: 'details', name: 'subtitle', title: 'Short label', type: 'string' }),
+    defineField({ group: 'details', name: 'description', title: 'Card description', type: 'text', rows: 3 }),
+    defineField({ group: 'details', name: 'image', title: 'Card image', type: 'image', options: { hotspot: true }, validation: (rule) => rule.required() }),
+    defineField({ group: 'details', name: 'order', title: 'Display order', type: 'number', initialValue: 100 }),
+    seoField('seo', 'Search and sharing', 'seo')
   ],
   preview: contentPreview({ title: 'title', subtitle: 'subtitle', media: 'image' })
 });
@@ -49,7 +53,8 @@ const product = defineType({
   groups: [
     { name: 'details', title: 'Details', default: true },
     { name: 'photos', title: 'Photos' },
-    { name: 'specs', title: 'Specs & colours' }
+    { name: 'specs', title: 'Specs & colours' },
+    { name: 'seo', title: 'SEO' }
   ],
   fields: [
     defineField({ name: 'name', group: 'details', title: 'Product name', type: 'string', description: 'This name appears on the website product cards and detail page.', validation: (rule) => rule.required() }),
@@ -89,7 +94,8 @@ const product = defineType({
       defineField({ name: 'image', title: 'Color product photo', type: 'image', options: { hotspot: true } })
     ] }] }),
     defineField({ name: 'idealFor', group: 'specs', title: 'Ideal for', type: 'string' }),
-    defineField({ name: 'order', group: 'details', title: 'Display order', type: 'number', initialValue: 100 })
+    defineField({ name: 'order', group: 'details', title: 'Display order', type: 'number', initialValue: 100 }),
+    seoField('seo', 'Search and sharing', 'seo')
   ],
   preview: contentPreview({ title: 'name', subtitle: 'categoryRef.title', media: 'image' })
 });
@@ -143,4 +149,4 @@ const testimonial = defineType({
   preview: contentPreview({ title: 'customerName', subtitle: 'role', media: 'photo' })
 });
 
-export const schemaTypes = [productCategory, product, project, faq, testimonial];
+export const schemaTypes = [productCategory, product, project, faq, testimonial, websiteSettings];

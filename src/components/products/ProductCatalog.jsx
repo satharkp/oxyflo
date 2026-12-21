@@ -24,7 +24,7 @@ export default function ProductCatalog() {
             <h2 className="font-heading text-2xl font-bold tracking-tight text-[#0e323a] sm:text-3xl">
               Find your OxyFlo roof profile
             </h2>
-            <div className="h-1 w-16 mt-3 rounded-full" style={{ backgroundColor: '#0995c2' }} />
+            <div className="h-1 w-16 mt-3 rounded-full" style={{ backgroundColor: 'var(--of-accent, #0995c2)' }} />
             <p className="mt-3 max-w-2xl text-sm leading-6 text-slate-600">
               Compare styles, materials, colors, and key details across the roofing range.
             </p>
@@ -45,7 +45,7 @@ export default function ProductCatalog() {
                 }`}
                 style={
                   activeFilter === tab.id
-                    ? { backgroundColor: '#0e323a' }
+                    ? { backgroundColor: 'var(--of-primary, #0e323a)' }
                     : {}
                 }
               >
@@ -69,7 +69,7 @@ export default function ProductCatalog() {
           <a
             href="/products"
             className="inline-flex items-center gap-2 rounded-xl px-7 py-3.5 text-xs font-bold uppercase tracking-wider text-white shadow-md hover:brightness-110 transition"
-            style={{ backgroundColor: '#0e323a' }}
+            style={{ backgroundColor: 'var(--of-primary, #0e323a)' }}
           >
             <span className="sm:hidden">See all products</span>
             <span className="hidden sm:inline">Explore Complete Architectural Catalog</span>

@@ -92,7 +92,7 @@ export default function ProductModal({ product, onClose }) {
             href="#contact"
             onClick={onClose}
             className="flex-1 rounded-xl py-3 text-center text-xs font-bold text-white hover:brightness-110 shadow-sm transition"
-            style={{ backgroundColor: '#0995c2' }}
+            style={{ backgroundColor: 'var(--of-accent, #0995c2)' }}
           >
             Request Quotation
           </a>

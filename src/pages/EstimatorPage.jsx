@@ -38,7 +38,7 @@ export default function EstimatorPage() {
               <Link
                 href="/contact"
                 className="rounded-xl px-6 py-3.5 text-xs font-bold uppercase tracking-wider text-white shadow-md hover:brightness-110 transition"
-                style={{ backgroundColor: '#0995c2' }}
+                style={{ backgroundColor: 'var(--of-accent, #0995c2)' }}
               >
                 Submit Blueprint
               </Link>

@@ -1,4 +1,4 @@
-import { CircleHelp, House, Layers, MessageSquareQuote, Package } from 'lucide-react';
+import { Eye, CircleHelp, House, Layers, MessageSquareQuote, Package } from 'lucide-react';
 
 export const collections = [
   { type: 'product', title: 'Products', icon: Package, detail: 'Photos, colours and specifications' },
@@ -8,8 +8,19 @@ export const collections = [
   { type: 'faq', title: 'FAQs', icon: CircleHelp, detail: 'Questions and answers' }
 ];
 
-export function contentStructure(S) {
-  return S.list().title('Website content').items(
-    collections.map(({ type, title, icon }) => S.documentTypeListItem(type).id(type).title(title).icon(icon))
-  );
+export function documentViews(S, Preview) {
+  return [
+    S.view.form().title('Edit'),
+    ...(Preview ? [S.view.component(Preview).id('preview').title('Live preview').icon(Eye)] : [])
+  ];
+}
+
+export function contentStructure(S, Preview) {
+  return S.list().title('Website content').items([
+    S.listItem().singleton('websiteSettings').child(
+      S.document().singleton('websiteSettings').views(documentViews(S, Preview))
+    ),
+    S.divider(),
+    ...collections.map(({ type, title, icon }) => S.documentTypeListItem(type).id(type).title(title).icon(icon))
+  ]);
 }

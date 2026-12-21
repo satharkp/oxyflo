@@ -30,7 +30,7 @@ export default function ResourceDownloads() {
                 <div className="flex items-center justify-between mb-4">
                   <span
                     className="flex h-11 w-11 items-center justify-center rounded-xl text-white transition-colors shadow-xs"
-                    style={{ backgroundColor: '#0e323a' }}
+                    style={{ backgroundColor: 'var(--of-primary, #0e323a)' }}
                   >
                     <FileText size={20} className="text-cyan-300" />
                   </span>

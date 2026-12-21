@@ -4,7 +4,7 @@ import { comparisonData } from '../../data/layers';
 export default function ComparisonTable() {
   return (
     <div className="mt-20 overflow-hidden rounded-2xl border border-[#d4e4e9] bg-white shadow-sm">
-      <div className="border-b border-[#d4e4e9] px-6 py-5" style={{ backgroundColor: '#0e323a' }}>
+      <div className="border-b border-[#d4e4e9] px-6 py-5" style={{ backgroundColor: 'var(--of-primary, #0e323a)' }}>
         <h3 className="font-heading text-lg font-extrabold text-white">
           Technical Head-to-Head: OxyFlo vs Conventional Materials
         </h3>

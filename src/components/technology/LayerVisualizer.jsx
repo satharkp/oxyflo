@@ -28,7 +28,7 @@ export default function LayerVisualizer() {
                 ? 'text-white shadow-md'
                 : 'text-slate-600 hover:text-slate-900'
             }`}
-            style={selectedTech === 'stone' ? { backgroundColor: '#0e323a' } : {}}
+            style={selectedTech === 'stone' ? { backgroundColor: 'var(--of-primary, #0e323a)' } : {}}
           >
             <Layers size={15} />
             <span>Stone-coated steel</span>
@@ -42,7 +42,7 @@ export default function LayerVisualizer() {
                 ? 'text-white shadow-md'
                 : 'text-slate-600 hover:text-slate-900'
             }`}
-            style={selectedTech === 'upvc' ? { backgroundColor: '#0e323a' } : {}}
+            style={selectedTech === 'upvc' ? { backgroundColor: 'var(--of-primary, #0e323a)' } : {}}
           >
             <ShieldCheck size={15} />
             <span>Layered UPVC</span>
@@ -133,7 +133,7 @@ export default function LayerVisualizer() {
                         <path d="M64 18 L464 18 L490 31 L90 31 Z" fill={layer.color} opacity=".72" />
                         <path d="M464 0 L490 13 L490 31 L464 18 Z" fill="url(#sheetEdge)" />
                         <path d={profile} fill="none" stroke="white" strokeOpacity=".42" strokeWidth="1.5" />
-                        <circle cx="38" cy="12" r="13" fill={activeLayer === idx ? '#0e323a' : '#64748b'} />
+                        <circle cx="38" cy="12" r="13" fill={activeLayer === idx ? 'var(--of-primary, #0e323a)' : '#64748b'} />
                         <text x="38" y="16" textAnchor="middle" fill="white" fontSize="10" fontWeight="700">{layer.step.slice(-2)}</text>
                       </g>
                     </g>

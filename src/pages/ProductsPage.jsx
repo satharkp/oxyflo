@@ -69,7 +69,7 @@ export default function ProductsPage() {
               </p>
             </div>
             <div className="mt-6 flex shrink-0 flex-wrap gap-3 md:mt-0">
-              <Link href="/estimator" className="rounded-xl px-6 py-3.5 text-xs font-bold uppercase tracking-wider text-white shadow-md transition hover:brightness-110" style={{ backgroundColor: '#0995c2' }}>
+              <Link href="/estimator" className="rounded-xl px-6 py-3.5 text-xs font-bold uppercase tracking-wider text-white shadow-md transition hover:brightness-110" style={{ backgroundColor: 'var(--of-accent, #0995c2)' }}>
                 Launch Roof Estimator
               </Link>
               <Link href="/contact" className="rounded-xl border border-white/20 bg-white/10 px-5 py-3.5 text-xs font-bold text-white transition hover:bg-white/20">

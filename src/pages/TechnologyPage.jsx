@@ -19,7 +19,7 @@ export default function TechnologyPage() {
             <h2 className="mt-2 font-heading text-3xl font-extrabold text-[#0e323a]">
               Interactive Multi-Layer Inspection
             </h2>
-            <div className="h-1 w-16 mx-auto mt-3 rounded-full" style={{ backgroundColor: '#0995c2' }} />
+            <div className="h-1 w-16 mx-auto mt-3 rounded-full" style={{ backgroundColor: 'var(--of-accent, #0995c2)' }} />
             <p className="mt-3 text-sm text-[#4b656e] font-normal">
               Click through the individual layers to inspect their chemical formulation, micron thickness, and engineering role.
             </p>
@@ -39,7 +39,7 @@ export default function TechnologyPage() {
             <h2 className="mt-2 font-heading text-3xl font-extrabold text-[#0e323a]">
               Auxylite & AuxyShield Formulations
             </h2>
-            <div className="h-1 w-16 mx-auto mt-3 rounded-full" style={{ backgroundColor: '#0995c2' }} />
+            <div className="h-1 w-16 mx-auto mt-3 rounded-full" style={{ backgroundColor: 'var(--of-accent, #0995c2)' }} />
             <p className="mt-3 text-sm text-[#4b656e] font-normal">
               Compare the coating options and ask our team which one fits your project and location.
             </p>
@@ -89,7 +89,7 @@ export default function TechnologyPage() {
             {/* AuxyShield */}
             <div
               className="rounded-3xl border p-8 text-white shadow-xl flex flex-col justify-between"
-              style={{ backgroundColor: '#06171b', borderColor: '#0995c2' }}
+              style={{ backgroundColor: '#06171b', borderColor: 'var(--of-accent, #0995c2)' }}
             >
               <div>
                 <span className="rounded-full bg-cyan-500/20 border border-cyan-400/30 px-3 py-1 text-xs font-bold uppercase text-cyan-300">
@@ -205,7 +205,7 @@ export default function TechnologyPage() {
               <Link
                 href="/estimator"
                 className="rounded-xl px-5 py-3 text-xs font-bold text-white shadow-sm hover:brightness-110 transition shrink-0"
-                style={{ backgroundColor: '#0995c2' }}
+                style={{ backgroundColor: 'var(--of-accent, #0995c2)' }}
               >
                 Launch Parametric Estimator
               </Link>

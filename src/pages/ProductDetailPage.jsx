@@ -51,7 +51,7 @@ export default function ProductDetailPage() {
     );
   }
 
-  const warrantyInfo = product.specs.find(([label]) => label.toLowerCase().includes('warranty'))?.[1];
+  const warrantyInfo = (product.specs || []).find(([label]) => label?.toLowerCase().includes('warranty'))?.[1];
   const gallery = product.gallery?.length ? product.gallery : null;
   const activeImage = gallery?.[activeGalleryIndex] || selectedColor?.image || product.image;
   const moveGallery = (direction) => setActiveGalleryIndex((index) => (index + direction + gallery.length) % gallery.length);
@@ -122,7 +122,7 @@ export default function ProductDetailPage() {
               <div className="absolute left-3 top-3 flex max-w-[calc(100%-1.5rem)] flex-wrap gap-2 sm:left-4 sm:top-4">
                 <span
                   className="rounded-full px-4 py-1.5 text-xs font-bold uppercase tracking-wider text-white shadow-md"
-                  style={{ backgroundColor: '#0e323a' }}
+                  style={{ backgroundColor: 'var(--of-primary, #0e323a)' }}
                 >
                   {product.badge}
                 </span>
@@ -181,11 +181,11 @@ export default function ProductDetailPage() {
             {/* 10-Year Warranty Box */}
             <div
               className="rounded-2xl border p-5 text-white shadow-sm flex items-start gap-4"
-              style={{ backgroundColor: '#06171b', borderColor: '#0995c2' }}
+              style={{ backgroundColor: '#06171b', borderColor: 'var(--of-accent, #0995c2)' }}
             >
               <div
                 className="flex h-11 w-11 items-center justify-center rounded-xl shrink-0"
-                style={{ backgroundColor: '#0995c2' }}
+                style={{ backgroundColor: 'var(--of-accent, #0995c2)' }}
               >
                 <ShieldCheck size={24} className="text-white" />
               </div>
@@ -212,7 +212,7 @@ export default function ProductDetailPage() {
               </h1>
               <p className="text-sm font-semibold text-[#0995c2] mt-1">{product.subtitle}</p>
 
-              <div className="h-1 w-16 mt-4 mb-6 rounded-full" style={{ backgroundColor: '#0995c2' }} />
+              <div className="h-1 w-16 mt-4 mb-6 rounded-full" style={{ backgroundColor: 'var(--of-accent, #0995c2)' }} />
 
               <p className="mb-6 text-sm leading-7 text-slate-600">
                 {product.overview}
@@ -226,7 +226,7 @@ export default function ProductDetailPage() {
                 </h3>
 
                 <dl className="space-y-0 text-sm">
-                  {product.specs.map(([k, v]) => (
+                  {product.specs?.map(([k, v]) => (
                     <div
                       key={k}
                       className="flex flex-col sm:flex-row sm:justify-between py-2 border-b border-slate-200 last:border-b-0 gap-1"
@@ -255,7 +255,7 @@ export default function ProductDetailPage() {
                 <Link
                   href="/contact"
                   className="flex w-full items-center justify-center gap-2 rounded-xl py-4 text-center text-xs font-bold uppercase tracking-wider text-white shadow-md transition hover:brightness-110"
-                  style={{ backgroundColor: '#0995c2' }}
+                  style={{ backgroundColor: 'var(--of-accent, #0995c2)' }}
                 >
                   <span>Request Quotation for {product.name}</span>
                 </Link>

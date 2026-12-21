@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { useClient, useCurrentUser, useWorkspace } from 'sanity';
 import { IntentLink, Link } from 'sanity/router';
-import { ArrowUpRight, ChevronRight, EyeOff, ImagePlus, Plus, RefreshCw } from 'lucide-react';
+import { ArrowUpRight, ChevronRight, EyeOff, ImagePlus, Palette, Plus, RefreshCw } from 'lucide-react';
 import { collections } from './collections';
 
 const types = collections.map(({ type }) => type);
@@ -46,6 +46,15 @@ export default function Overview() {
             <IntentLink intent="create" params={{ type: 'project' }}><ImagePlus size={17} aria-hidden /> Add project</IntentLink>
           </div>
         </section>
+        <Link className="of-design" href={basePath + '/structure/websiteSettings'}>
+          <span className="of-tile"><Palette size={22} aria-hidden /></span>
+          <span className="of-label">
+            <strong>Website Design &amp; Settings</strong>
+            <small>Colours, fonts, banners, sections, page SEO and legal pages</small>
+          </span>
+          <span className="of-design-hint">Edit &amp; preview</span>
+          <ChevronRight size={18} aria-hidden />
+        </Link>
         <div className="of-panels">
           <section className="of-panel">
             <div className="of-panel-heading">
