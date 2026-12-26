@@ -4,7 +4,7 @@ export const collections = [
   { type: 'product', title: 'Products', icon: Package, detail: 'Photos, colours and specifications' },
   { type: 'productCategory', title: 'Categories', icon: Layers, detail: 'Product groups and cover images' },
   { type: 'project', title: 'Projects', icon: House, detail: 'Completed roofs and locations' },
-  { type: 'testimonial', title: 'Testimonials', icon: MessageSquareQuote, detail: 'Customer quotes and videos' },
+  { type: 'testimonial', title: 'Testimonials', icon: MessageSquareQuote, detail: 'Customer quotes, photos and links' },
   { type: 'faq', title: 'FAQs', icon: CircleHelp, detail: 'Questions and answers' }
 ];
 

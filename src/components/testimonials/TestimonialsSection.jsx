@@ -1,7 +1,34 @@
 import ResponsiveImage from '../ResponsiveImage';
-import { ArrowRight, MessageSquareQuote, Play, ShieldCheck } from 'lucide-react';
+import { ArrowRight, ExternalLink, MessageSquareQuote, Play, ShieldCheck } from 'lucide-react';
+import { testimonialLink } from './testimonialLink';
 import { Link } from '../../router/Router';
 import { useManagedContent } from '../../studio/content.jsx';
+
+function TestimonialMedia({ item }) {
+  const link = testimonialLink(item.videoUrl);
+  const photo = item.videoThumbnail || item.image;
+  if (!link) {
+    return photo ? <ResponsiveImage src={photo} alt={item.customerName + ' testimonial'} className="aspect-video w-full object-cover" /> : null;
+  }
+  const Icon = link.video ? Play : ExternalLink;
+  const label = (link.video ? 'Watch on ' : 'View on ') + link.platform;
+  return (
+    <a href={link.href} target="_blank" rel="noopener noreferrer"
+      aria-label={label + ' · ' + item.customerName + ' (opens in a new tab)'}
+      className="group relative flex aspect-video flex-col items-center justify-center gap-3 overflow-hidden bg-gradient-to-br from-[#0e323a] to-[#0785ad]">
+      {photo && (
+        <>
+          <ResponsiveImage src={photo} alt="" className="absolute inset-0 h-full w-full object-cover transition duration-300 group-hover:scale-[1.03]" />
+          <span className="absolute inset-0 bg-[#06171b]/15 transition group-hover:bg-[#06171b]/30" />
+        </>
+      )}
+      <span className="relative flex h-12 w-12 items-center justify-center rounded-full bg-white text-[#0785ad] shadow-lg transition group-hover:scale-110">
+        <Icon size={20} fill={link.video ? 'currentColor' : 'none'} aria-hidden />
+      </span>
+      <span className="relative max-w-[90%] truncate rounded-full bg-[#06171b]/85 px-3 py-1 text-xs font-semibold text-white">{label}</span>
+    </a>
+  );
+}
 
 export default function TestimonialsSection() {
   const { testimonials } = useManagedContent();
@@ -29,20 +56,7 @@ export default function TestimonialsSection() {
           <div className="grid gap-4 sm:grid-cols-2 lg:col-span-7">
             {testimonials.slice(0, 2).map((item) => (
               <article key={item.customerName} className="overflow-hidden rounded-3xl border border-slate-200 bg-[#f8fafb]">
-                {item.videoUrl ? (
-                  <a href={item.videoUrl} target="_blank" rel="noopener noreferrer" aria-label={'Play testimonial video from ' + item.customerName} className="group relative block aspect-video overflow-hidden bg-[#0e323a]">
-                    {item.videoThumbnail || item.image ? (
-                      <ResponsiveImage src={item.videoThumbnail || item.image} alt={item.customerName + ' testimonial video thumbnail'} className="h-full w-full object-cover transition duration-300 group-hover:scale-[1.03]" />
-                    ) : (
-                      <div className="flex h-full items-center justify-center bg-gradient-to-br from-[#0e323a] to-[#0785ad] text-sm font-semibold text-white">Watch customer video</div>
-                    )}
-                    <span className="absolute inset-0 flex items-center justify-center bg-[#06171b]/15 transition group-hover:bg-[#06171b]/30">
-                      <span className="flex h-14 w-14 items-center justify-center rounded-full bg-white text-[#0785ad] shadow-lg transition group-hover:scale-110"><Play size={22} fill="currentColor" aria-hidden="true" /></span>
-                    </span>
-                  </a>
-                ) : item.videoThumbnail || item.image ? (
-                  <ResponsiveImage src={item.videoThumbnail || item.image} alt={item.customerName + ' testimonial'} className="aspect-video w-full object-cover" />
-                ) : null}
+                <TestimonialMedia item={item} />
                 <div className="p-6 sm:p-7">
                   <MessageSquareQuote size={25} className="mb-4 text-[#0785ad]" aria-hidden="true" />
                   <p className="text-base leading-7 text-slate-700">“{item.quote}”</p>

@@ -20,6 +20,23 @@ try {
   const render = (initialPath, initialContent = {}, draft) => renderToString(createElement(App, {
     initialPath, initialContent, preview: draft && (content => withDraft(content, draft))
   }));
+  const testimonial = videoUrl => render('/', { testimonials: [{ customerName: 'Test customer', quote: 'Test quote', videoUrl }] });
+  for (const [url, label] of [
+    ['https://www.instagram.com/reel/demo/?igsh=abc', 'Watch on Instagram'],
+    ['https://www.instagram.com/p/demo/', 'View on Instagram'],
+    ['https://youtu.be/example', 'Watch on YouTube'],
+    ['https://www.facebook.com/example/posts/123', 'View on Facebook'],
+    ['https://reviews.example.org/roof', 'View on reviews.example.org'],
+    ['http://example.org/customer', 'View on example.org']
+  ]) {
+    const html = testimonial(url);
+    assert(html.includes('href="' + url + '" target="_blank" rel="noopener noreferrer"'), url);
+    assert(html.includes(label), label);
+  }
+  for (const invalid of [undefined, 'javascript:alert(1)', 'https://name:password@example.org/', 'invalid']) {
+    const html = testimonial(invalid);
+    assert(html.includes('Test quote') && !html.includes('Test customer (opens in a new tab)'));
+  }
   const defaults = websiteSettings.initialValue;
   const draft = { ...defaults, _type: 'websiteSettings', theme: { headingFont: 'georgia', accentColor: '#005577' } };
   assert.equal(defaults.slides.length, 3);

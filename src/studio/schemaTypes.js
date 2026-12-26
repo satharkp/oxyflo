@@ -1,3 +1,4 @@
+import { testimonialLink } from '../components/testimonials/testimonialLink.js';
 import { websiteSettings, seoField } from '../design/settingsSchema.js';
 import { defineType, defineField } from 'sanity';
 
@@ -141,9 +142,18 @@ const testimonial = defineType({
     defineField({ name: 'isVisible', title: 'Show on website', type: 'boolean', description: 'Turn this off to hide the testimonial. Click Publish after editing to apply changes.', initialValue: true }),
     defineField({ name: 'customerName', title: 'Customer name', type: 'string', description: 'Use the client’s name as they want it shown publicly.', validation: (rule) => rule.required() }),
     defineField({ name: 'role', title: 'Role or location', type: 'string', description: 'Optional client detail, such as Homeowner • Kochi.' }),
-    defineField({ name: 'photo', title: 'Customer or project photo (optional)', type: 'image', description: 'Optional portrait or project photo. The video thumbnail is a separate field.', options: { hotspot: true } }),
-    defineField({ name: 'videoUrl', title: 'YouTube video link (optional)', type: 'url', description: 'Paste the full YouTube video link. Clicking the thumbnail on the website opens this video.', validation: (rule) => rule.custom((value) => !value || /^(https?:\/\/)?([\w-]+\.)?(youtube\.com|youtu\.be)\//i.test(value) || 'Enter a YouTube link.') }),
-    defineField({ name: 'videoThumbnail', title: 'Video thumbnail (optional)', type: 'image', description: 'Upload a landscape image to use as the clickable video preview.', options: { hotspot: true } }),
+    defineField({ name: 'photo', title: 'Customer or project photo (optional)', type: 'image', description: 'Optional portrait or project photo. You can choose a separate image for the link below.', options: { hotspot: true } }),
+    defineField({
+      name: 'videoUrl', title: 'Testimonial link (optional)', type: 'url',
+      description: 'Paste the full web address of an Instagram Reel, YouTube video, Facebook post, review or any other web page. Visitors open it in a new tab.',
+      validation: rule => rule.uri({ scheme: ['http', 'https'] }).custom(value =>
+        !value || !!testimonialLink(value) || 'Enter a full web link beginning with https:// or http://.')
+    }),
+    defineField({
+      name: 'videoThumbnail', title: 'Link preview image (optional)', type: 'image',
+      description: 'Upload a landscape image for the link. Leave blank to use the customer or project photo.',
+      options: { hotspot: true }
+    }),
     defineField({ name: 'order', title: 'Display order', type: 'number', initialValue: 100 })
   ],
   preview: contentPreview({ title: 'customerName', subtitle: 'role', media: 'photo' })
